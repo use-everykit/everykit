@@ -4,6 +4,7 @@ import { StyleSheet } from 'react-native';
 
 import { IconButton, Text } from '@everykit/ui';
 
+import { addressOf } from '@/catalog';
 import { setScheme, useScheme } from '@/theme';
 
 import { PageLink } from './PageLink';
@@ -59,7 +60,7 @@ const SiteShell: FC<SiteShellProps> = ({ children }) => {
             />
           </div>
           <PageLink href="/" style={styles.logo}>
-            <img src="/favicon.svg" alt="" width={30} height={30} />
+            <img src={addressOf('/favicon.svg')} alt="" width={30} height={30} />
             <Text weight="semibold" style={styles.name}>
               Everykit
             </Text>

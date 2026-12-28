@@ -6,6 +6,8 @@ A UI library for React Native and Expo, with 307 components, 348 icons and theme
 
 🤖 Android &nbsp; 🍎 iPhone and iPad &nbsp; 🌐 Web &nbsp; 💻 Mac &nbsp; 📺 Android TV &nbsp; 🍏 Apple TV &nbsp; ⌚ Wear OS
 
+📚 [Documentation](https://use-everykit.github.io/everykit/), with an example for every component
+
 ![A tour of the components, icons and themes](https://raw.githubusercontent.com/use-everykit/everykit/main/.github/images/tour.gif)
 
 ## 📦 Install

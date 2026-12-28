@@ -8,7 +8,7 @@
 
 **The React Native UI library for every screen: 307 components and 348 icons for Expo and React Native apps on Android, iOS, the web, Mac, TVs and watches.**
 
-[🚀 Quick start](#-quick-start) &nbsp; [📱 Platforms](#-platforms) &nbsp; [🧩 Components](#-components) &nbsp; [🎨 Themes](#-themes) &nbsp; [🌍 Languages](#-languages) &nbsp; [❓ Questions](#-questions)
+**[📚 Documentation](https://use-everykit.github.io/everykit/)** &nbsp; [🚀 Quick start](#-quick-start) &nbsp; [📱 Platforms](#-platforms) &nbsp; [🧩 Components](#-components) &nbsp; [🎨 Themes](#-themes) &nbsp; [🌍 Languages](#-languages) &nbsp; [❓ Questions](#-questions)
 
 </div>
 
@@ -88,7 +88,7 @@ const App: FC = () => {
 export { App as default };
 ```
 
-📖 The [library README](packages/ui/README.md) explains the setup, and lists every component.
+📖 The [documentation](https://use-everykit.github.io/everykit/) has a guide for new projects and one for apps you already have.
 
 ## 🧩 Components
 
@@ -157,7 +157,7 @@ npm run gallery
 
 Press `a` for Android, `i` for iOS or `w` for the web. The [gallery README](apps/gallery/README.md) describes the Mac and the Apple TV.
 
-📚 The documentation is a website made with the library itself. It has an example for every component, and a guide for each platform:
+📚 The [documentation](https://use-everykit.github.io/everykit/) is a website made with the library itself. It has an example for every component, and a guide for each platform. To run it on your computer:
 
 ```sh
 npm run docs

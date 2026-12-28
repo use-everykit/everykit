@@ -3,6 +3,7 @@ import { StyleSheet, View } from 'react-native';
 
 import { Button, Text } from '@everykit/ui';
 
+import { addressOf } from '@/catalog';
 import { Code, Prose } from '@/components';
 
 import { Devices } from './Devices';
@@ -20,10 +21,15 @@ const Hero: FC<HeroProps> = ({ componentCount, iconCount }) => (
         {`${componentCount} React Native components and ${iconCount} icons for Expo apps and apps without Expo. They run on phones, tablets, computers, TVs and watches.`}
       </Prose>
       <View style={styles.actions}>
-        <Button {...{ href: '/guides/new-project' }} role="link" size="large">
+        <Button {...{ href: addressOf('/guides/new-project') }} role="link" size="large">
           Start a new project
         </Button>
-        <Button {...{ href: '/guides/existing-app' }} role="link" size="large" variant="secondary">
+        <Button
+          {...{ href: addressOf('/guides/existing-app') }}
+          role="link"
+          size="large"
+          variant="secondary"
+        >
           Add it to your app
         </Button>
       </View>

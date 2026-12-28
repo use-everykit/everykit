@@ -32,8 +32,12 @@ The `api.ts` files are not in git. `npm run api` writes them, and every other sc
 
 ## Publish
 
+The site is at https://use-everykit.github.io/everykit/. A push to `main` that changes the docs or the library publishes it again, with `.github/workflows/docs.yml`.
+
+To write the same files on your computer:
+
 ```sh
-EXPO_PUBLIC_SITE_URL=https://example.com npm run export --workspace docs
+EXPO_PUBLIC_SITE_URL=https://use-everykit.github.io/everykit npm run export --workspace docs
 ```
 
-This writes a page of HTML for every route to `dist`, with a sitemap. Any host for static files will do, as long as it serves `actions/button.html` at `/actions/button` and answers unknown addresses with `404.html` and the status 404. Without the address, the pages have no canonical links and there is no sitemap.
+This writes a page of HTML for every route to `dist`, with a sitemap. The pages expect to be in the folder that `baseUrl` in `app.json` names. For a host of its own, take `baseUrl` out. Without the address, the pages have no canonical links and there is no sitemap.

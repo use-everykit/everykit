@@ -11,6 +11,7 @@
     },
     "plugins": [["expo-router", { "sitemap": false }], "expo-font"],
     "experiments": {
+      "baseUrl": "/everykit",
       "reactCompiler": true
     }
   }

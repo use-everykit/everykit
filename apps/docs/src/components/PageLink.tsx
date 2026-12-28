@@ -3,6 +3,8 @@ import { type StyleProp, type ViewStyle } from 'react-native';
 
 import { Pressable } from '@everykit/ui';
 
+import { addressOf } from '@/catalog';
+
 interface PageLinkProps {
   readonly href: string;
   readonly isOpen?: boolean;
@@ -12,7 +14,12 @@ interface PageLinkProps {
 
 /** The types of React Native have no `href`, which turns a view into a link on the web. */
 const PageLink: FC<PageLinkProps> = ({ href, isOpen = false, style, children }) => (
-  <Pressable {...{ href }} role="link" aria-current={isOpen ? 'page' : undefined} style={style}>
+  <Pressable
+    {...{ href: addressOf(href) }}
+    role="link"
+    aria-current={isOpen ? 'page' : undefined}
+    style={style}
+  >
     {children}
   </Pressable>
 );

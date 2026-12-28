@@ -2,6 +2,8 @@ import { useState, type FC } from 'react';
 
 import { Icon, Text, type IconName } from '@everykit/ui';
 
+import { addressOf } from '@/catalog';
+
 import { AndroidPhone, Browser, Iphone, Laptop, Television, Watch } from './deviceDrawings';
 
 type Device = 'tv' | 'laptop' | 'browser' | 'iphone' | 'android' | 'watch';
@@ -59,7 +61,7 @@ const Devices: FC = () => {
         {PLATFORM_LINKS.map(({ name, path, icon, device }) => (
           <li key={path}>
             <a
-              href={path}
+              href={addressOf(path)}
               onMouseEnter={() => setLifted(device)}
               onMouseLeave={() => setLifted(undefined)}
               onFocus={() => setLifted(device)}

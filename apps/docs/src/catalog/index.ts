@@ -20,7 +20,7 @@ export { watch } from './watch';
 export { work } from './work';
 export { GUIDES, PLATFORMS } from './guides';
 export { PROP_TEXTS } from './propTexts';
-export { REPOSITORY, SITE_URL } from './site';
+export { addressOf, BASE_PATH, REPOSITORY, SITE_URL } from './site';
 export {
   type CatalogEntry,
   type CatalogGroup,

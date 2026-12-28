@@ -1,6 +1,7 @@
 import { useServerDocumentContext } from 'expo-router/html';
 import { type FC, type ReactNode } from 'react';
 
+import { addressOf } from '@/catalog';
 import { COLOR_CSS, SCHEME_SCRIPT } from '@/theme';
 
 interface HtmlProps {
@@ -18,9 +19,9 @@ const Html: FC<HtmlProps> = ({ children }) => {
           name="viewport"
           content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content"
         />
-        <link rel="icon" sizes="48x48" href="/favicon.ico" />
-        <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-        <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+        <link rel="icon" sizes="48x48" href={addressOf('/favicon.ico')} />
+        <link rel="icon" type="image/svg+xml" href={addressOf('/favicon.svg')} />
+        <link rel="apple-touch-icon" href={addressOf('/apple-touch-icon.png')} />
         <style dangerouslySetInnerHTML={{ __html: COLOR_CSS }} />
         <script dangerouslySetInnerHTML={{ __html: SCHEME_SCRIPT }} />
         {headNodes}

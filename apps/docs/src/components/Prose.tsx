@@ -3,6 +3,8 @@ import { StyleSheet, View } from 'react-native';
 
 import { Link, Text, useTheme, type ColorName } from '@everykit/ui';
 
+import { addressOf } from '@/catalog';
+
 interface ProseProps {
   /** Takes `code` and [links](/guides/themes). */
   readonly children: string;
@@ -28,7 +30,7 @@ const Part: FC<{ readonly text: string }> = ({ text }) => {
   }
   const [, label = '', href = ''] = LINK.exec(text) ?? [];
   if (href === '') return <Fragment>{text}</Fragment>;
-  return <Link href={href}>{label}</Link>;
+  return <Link href={addressOf(href)}>{label}</Link>;
 };
 
 /** A paragraph. */
