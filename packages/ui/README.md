@@ -1,14 +1,20 @@
 # @everykit/ui
 
-UI components for React Native and Expo, with 348 icons and themes made from one brand color.
+![Everykit, a React Native and Expo UI library, on phones, tablets, the web, a Mac, TVs and a watch](https://raw.githubusercontent.com/use-everykit/everykit/main/.github/images/platforms.jpg)
 
-## Install
+A UI library for React Native and Expo, with 307 components, 348 icons and themes made from one brand color. The same code runs on every platform:
+
+🤖 Android &nbsp; 🍎 iPhone and iPad &nbsp; 🌐 Web &nbsp; 💻 Mac &nbsp; 📺 Android TV &nbsp; 🍏 Apple TV &nbsp; ⌚ Wear OS
+
+![A tour of the components, icons and themes](https://raw.githubusercontent.com/use-everykit/everykit/main/.github/images/tour.gif)
+
+## 📦 Install
 
 ```sh
 npx expo install @everykit/ui react-native-svg react-native-safe-area-context
 ```
 
-## Use
+## 🚀 Use
 
 ```tsx
 import { Button, createTheme, EverykitProvider, Group, TextField } from '@everykit/ui';
@@ -31,7 +37,7 @@ const App: FC = () => {
 };
 ```
 
-## Setup
+## 🛠️ Setup
 
 Put one `EverykitProvider` around the app. Toasts, confirms and action sheets need it.
 
@@ -51,7 +57,7 @@ Put one `EverykitProvider` around the app. Toasts, confirms and action sheets ne
 - `locale` is a language tag such as `en-GB` or `ar`. Dates, numbers and money are written its way. The default is `en`.
 - `labels` replaces the words that components say on their own, such as "Close" or "3 of 5". Pass only the ones you need. The rest stays in English. The `Labels` type lists them all, and `useLabels()` reads them.
 
-## Languages
+## 🌍 Languages
 
 Arabic comes with the library. Pass its labels and the direction along with the locale:
 
@@ -84,7 +90,7 @@ Text of your own can follow the same choices:
 
 Charts over time, progress and sliders start at the right in Arabic. Media players, keypads, maps, floor plans, code and gauges do not turn around. Put `LeftToRight` around parts of your own that should not either.
 
-## Themes
+## 🎨 Themes
 
 `createTheme` works out light and dark colors from `brand`, and moves them until text on them is easy to read. `accent`, `corners` and `fonts` are optional. There are four finished themes in `themes`: `aubergine`, `harbour`, `moss` and `brick`.
 
@@ -120,7 +126,7 @@ const looks = {
 
 Your own components can read the current colors, corners and fonts from `useTheme()`.
 
-## Groups
+## 🧱 Groups
 
 `Group` joins what is inside it. Corners stay round on the outside and turn nearly square where two parts meet. Groups can hold other groups.
 
@@ -131,11 +137,11 @@ Your own components can read the current colors, corners and fonts from `useThem
 </Group>
 ```
 
-## Mouse and keyboard
+## 🖱️ Mouse and keyboard
 
 On the web, everything that can be pressed changes a little under the mouse and gets a ring when the keyboard reaches it. On an iPad with a pointer it gets the hover effect of the system. Use `Pressable` from this package instead of the one from React Native to have the same in your own components.
 
-## Icons
+## 🖼️ Icons
 
 ```tsx
 <Icon name="cart" />
@@ -145,7 +151,7 @@ On the web, everything that can be pressed changes a little under the mouse and 
 
 `variant` is `line`, `tint` or `solid`. `mark` adds a small sign in the corner, and `crossedOut` draws a line through the icon. Screen readers skip an icon without a `label`.
 
-## Watches
+## ⌚ Watches
 
 The parts whose names start with `Watch` are for Wear OS. They need no native code of their own.
 
@@ -221,11 +227,11 @@ override fun invokeDefaultOnBackPressed() {
 
 It needs the imports `android.content.pm.PackageManager`, `android.os.Build` and `androidx.activity.addCallback`.
 
-## iPhone and iPad
+## 🍎 iPhone and iPad
 
 Since iOS 26 a swipe to the right goes back from anywhere on the page, not only from the edge. That would also happen to someone who drags a slider. The library has a small native part that stops it on sliders, charts, signatures and everything else that is dragged sideways. The next build of your app adds it, with CocoaPods and with Swift packages, and it starts by itself. Expo Go does not have it, so try sliders in a build of your own.
 
-## Mac
+## 💻 Mac
 
 The components also run in native Mac apps, with [React Native macOS](https://github.com/microsoft/react-native-macos) 0.83 and React 19.2. There is no Expo for it, so add your fonts to the app itself.
 
@@ -251,7 +257,7 @@ A small native part does the rest. `pod install` adds it, it starts by itself, a
 - VoiceOver can press buttons and move sliders.
 - The page scrolls on when the mouse is over a long text field with nothing to scroll in it.
 
-## TV
+## 📺 TV
 
 Everything can be used with the remote of an Android TV or an Apple TV. A ring shows where the remote is, the arrows move a slider while it has the ring, and the back key closes dialogs, sheets and menus.
 
@@ -278,7 +284,7 @@ Known limits:
 - On an Android TV, the arrows do not move a slider inside a dialog or a sheet.
 - The keyboard of an Apple TV has no key for a new line, not even in a long text field.
 
-## Components
+## 🧩 Components
 
 ### Actions
 
