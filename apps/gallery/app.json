@@ -5,6 +5,7 @@
     "version": "1.0.0",
     "scheme": "everykit",
     "userInterfaceStyle": "automatic",
+    "icon": "./icons/app.png",
     "ios": {
       "bundleIdentifier": "app.everykit.gallery",
       "supportsTablet": true,
@@ -13,7 +14,11 @@
       }
     },
     "android": {
-      "package": "app.everykit.gallery"
+      "package": "app.everykit.gallery",
+      "adaptiveIcon": {
+        "foregroundImage": "./icons/android.png",
+        "backgroundColor": "#4a1942"
+      }
     },
     "web": {
       "bundler": "metro",

@@ -1,8 +1,10 @@
 <div align="center">
 
-<img src=".github/images/platforms.jpg" alt="Everykit, a React Native and Expo UI library, running on Apple TV, Android TV, the web, a Mac, a watch, an iPhone, an Android phone and an iPad" width="100%">
+<img src=".github/images/logo.svg" alt="Everykit logo" width="96" height="96">
 
 # Everykit
+
+<img src=".github/images/platforms.jpg" alt="Everykit, a React Native and Expo UI library, running on Apple TV, Android TV, the web, a Mac, a watch, an iPhone, an Android phone and an iPad" width="100%">
 
 **The React Native UI library for every screen: 307 components and 348 icons for Expo and React Native apps on Android, iOS, the web, Mac, TVs and watches.**
 
