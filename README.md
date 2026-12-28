@@ -10,6 +10,8 @@
 
 **[📚 Documentation](https://use-everykit.github.io/everykit/)** &nbsp; [🚀 Quick start](#-quick-start) &nbsp; [📱 Platforms](#-platforms) &nbsp; [🧩 Components](#-components) &nbsp; [🎨 Themes](#-themes) &nbsp; [🌍 Languages](#-languages) &nbsp; [❓ Questions](#-questions)
 
+[![npm version](https://img.shields.io/npm/v/@everykit/ui?color=4a1942)](https://www.npmjs.com/package/@everykit/ui) [![MIT license](https://img.shields.io/npm/l/@everykit/ui?color=4a1942)](LICENSE)
+
 </div>
 
 ## 👋 What is Everykit?
@@ -47,8 +49,6 @@ It covers more than buttons and text fields. There are calendars, charts, chats,
 The library was tested on emulators, simulators, an Android phone and a Mac. It has not been on a real iPhone, TV or watch yet. If you try it on one, [tell us how it went](https://github.com/use-everykit/everykit/issues).
 
 ## 🚀 Quick start
-
-> 📦 The first version is not on npm yet. Until it is, clone this repository and [run the gallery](#-see-it-run).
 
 Add the library to an Expo app:
 
