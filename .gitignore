@@ -1,0 +1,68 @@
+# Dependencies
+node_modules/
+
+# Build output
+build/
+coverage/
+dist/
+.eslintcache
+*.tgz
+*.tsbuildinfo
+
+# Written by `npm run api`
+/apps/docs/src/reference/*/api.ts
+
+# Turborepo
+.turbo/
+
+# Expo and Metro
+.expo/
+.metro-health-check*
+expo-env.d.ts
+
+# Written by `expo prebuild`. The Mac and Apple TV projects are kept.
+/apps/*/android/
+/apps/*/ios/
+
+# Android
+.cxx/
+.gradle/
+.idea/
+.kotlin/
+*.aab
+*.apk
+*.hprof
+*.iml
+local.properties
+
+# iOS, macOS and tvOS
+.build/
+.bundle/
+.swiftpm/
+DerivedData/
+Pods/
+vendor/bundle/
+xcuserdata/
+.xcode.env.local
+*.dSYM/
+*.ipa
+*.xcarchive/
+*.xcresult/
+*.xcuserstate
+
+# Keys and local settings
+.env*
+!.env.example
+*.jks
+*.key
+*.keystore
+*.mobileprovision
+*.p12
+*.p8
+*.pem
+
+# Logs and system files
+*.log
+*.swp
+.DS_Store
+Thumbs.db

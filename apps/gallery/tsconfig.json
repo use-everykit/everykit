@@ -1,0 +1,28 @@
+{
+  "extends": "@everykit/typescript-config/base.json",
+  "compilerOptions": {
+    "paths": {
+      "@/app/*": [
+        "./src/app/*"
+      ],
+      "@/components": [
+        "./src/components"
+      ],
+      "@/i18n": [
+        "./src/i18n"
+      ],
+      "@/theme": [
+        "./src/theme"
+      ],
+      "@/watch": [
+        "./src/watch"
+      ],
+      "@everykit/ui": [
+        "../../packages/ui/src"
+      ]
+    }
+  },
+  "include": [
+    "src"
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "ignore_dirs": [
+    "apps/gallery/android",
+    "apps/gallery/ios",
+    "apps/gallery/apple-tv/tvos/Pods",
+    "apps/gallery/apple-tv/tvos/build",
+    "apps/gallery/mac/macos/Pods",
+    "apps/gallery/mac/macos/build",
+    ".turbo"
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "name": "@everykit/eslint-config",
+  "version": "0.0.0",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "exports": {
+    "./app": "./app.mjs",
+    "./library": "./library.mjs"
+  },
+  "dependencies": {
+    "eslint-config-expo": "~58.0.4"
+  },
+  "peerDependencies": {
+    "eslint": "^9.39.5"
+  }
+}

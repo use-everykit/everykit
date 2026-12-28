@@ -1,0 +1,11 @@
+.expo/
+.turbo/
+.vscode/
+android/
+build/
+dist/
+ios/
+*.json
+*.md
+expo-env.d.ts
+apps/docs/src/reference/*/api.ts

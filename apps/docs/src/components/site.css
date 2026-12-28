@@ -1,0 +1,334 @@
+html {
+  scroll-padding-top: 88px;
+}
+
+body {
+  background: var(--canvas);
+}
+
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: var(--canvas);
+}
+
+.bar {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  max-width: 1200px;
+  min-height: 72px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.bar-search {
+  flex: 1;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.site {
+  box-sizing: border-box;
+  display: grid;
+  grid-template-columns: 252px minmax(0, 780px);
+  justify-content: space-between;
+  gap: 56px;
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.nav {
+  position: sticky;
+  top: 72px;
+  box-sizing: border-box;
+  height: calc(100dvh - 72px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 8px 0 40px;
+  scrollbar-width: thin;
+}
+
+.nav ul,
+.plain-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.page {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  max-width: 780px;
+  min-height: calc(100dvh - 72px);
+}
+
+.main {
+  flex: 1;
+  padding: 16px 0 72px;
+}
+
+.footer {
+  padding: 24px 0 40px;
+  border-top: 2px solid var(--tint);
+}
+
+.menu-button {
+  display: none;
+}
+
+.skip {
+  position: absolute;
+  inset-inline-start: 20px;
+  top: -80px;
+  z-index: 20;
+  padding: 12px 18px;
+  border-radius: 12px;
+  background: var(--primary);
+  color: var(--onPrimary);
+  font:
+    16px BricolageGrotesque_600SemiBold,
+    sans-serif;
+}
+
+.skip:focus {
+  top: 12px;
+}
+
+@media (max-width: 899px) {
+  .bar {
+    min-height: 64px;
+    padding: 0 12px;
+  }
+
+  .site {
+    display: block;
+    padding: 0 16px;
+  }
+
+  .menu-button {
+    display: block;
+  }
+
+  .nav {
+    display: none;
+    position: fixed;
+    inset: 64px 0 0;
+    z-index: 9;
+    height: auto;
+    padding: 8px 16px 40px;
+    background: var(--canvas);
+  }
+
+  .nav[data-open='true'] {
+    display: block;
+  }
+
+  .page {
+    max-width: none;
+  }
+}
+
+.site[data-wide='true'] {
+  display: block;
+}
+
+.site[data-wide='true'] .page {
+  max-width: none;
+}
+
+.site[data-wide='true'],
+.header:has(+ .site[data-wide='true']) .bar {
+  max-width: 1320px;
+}
+
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.18fr);
+  gap: 48px;
+  align-items: center;
+}
+
+.hero-title {
+  margin: 0;
+  color: var(--ink);
+  font:
+    clamp(40px, 4.7vw, 64px) / 1.04 BricolageGrotesque_600SemiBold,
+    sans-serif;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+
+.devices svg[role='img'] {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.device {
+  transition: transform 200ms ease-out;
+}
+
+.device[data-lifted='true'] {
+  transform: translateY(-14px);
+}
+
+.platforms {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  max-width: 540px;
+  margin: 20px auto 0;
+  padding: 0;
+  list-style: none;
+}
+
+.platforms a {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 14px;
+  border-radius: 14px;
+  background: var(--tint);
+  text-decoration: none;
+}
+
+.platforms a:hover {
+  box-shadow: inset 0 0 0 2px var(--primary);
+}
+
+.platforms a:focus-visible {
+  outline: 3px solid var(--primary);
+  outline-offset: 2px;
+}
+
+.start {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  gap: 20px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .device {
+    transition: none;
+  }
+}
+
+.showcase {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+  align-items: start;
+}
+
+.theme-bar {
+  background: var(--canvas);
+}
+
+.watches {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 24px;
+}
+
+.icon-wall {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.showcase-column {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 20px;
+}
+
+.columns {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 40px 24px;
+  align-items: start;
+}
+
+@media (min-width: 900px) {
+  .site[data-wide='true'] .nav {
+    display: none;
+  }
+
+  /* Keeps the themes within reach while the examples scroll by. */
+  .theme-bar {
+    position: sticky;
+    top: 72px;
+    z-index: 5;
+    padding: 8px 0;
+  }
+
+  html:has(.theme-bar) {
+    scroll-padding-top: 152px;
+  }
+}
+
+@media (max-width: 1080px) {
+  .devices {
+    width: 100%;
+    max-width: 680px;
+    margin: 0 auto;
+  }
+
+  .hero,
+  .start {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .showcase {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .showcase-column:nth-child(3) {
+    grid-column: 1 / -1;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+  }
+
+  .icon-wall {
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 720px) {
+  .watches {
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    overflow-x: auto;
+    padding-bottom: 12px;
+  }
+  .icon-wall {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+
+  .showcase,
+  .showcase-column:nth-child(3),
+  .columns {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* For screen readers and the outline of the page. */
+.unseen {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+}

@@ -1,0 +1,228 @@
+import { arabicCount } from './arabicCount';
+import { translated } from './translated';
+
+const messagesText = translated({
+  en: {
+    notices: {
+      title: 'Notices',
+      closed: 'The studio is closed on Monday.',
+      paid: 'Payment received.',
+      expires: 'Your card expires next month.',
+      declined: 'The card was declined. Try another one.',
+    },
+    placeholder: 'Placeholder',
+    empty: {
+      section: 'Empty',
+      title: 'Nothing saved yet',
+      text: 'Tap the heart on a pot and it waits for you here.',
+      action: 'Look around',
+      opened: 'To the shop',
+      letters: 'No letters today',
+    },
+    permission: {
+      section: 'Asking permission',
+      title: 'Know when the kiln opens',
+      text: 'We write twice a week at most.',
+      allowed: 'The phone asks now',
+      later: 'Maybe later',
+    },
+    journey: {
+      section: 'Success page',
+      title: 'You are on the 07:32',
+      facts: [
+        { term: 'Milan, platform 11', detail: '07:32' },
+        { term: 'Verona', detail: '08:45' },
+        { term: 'Coach', detail: '4' },
+        { term: 'Seats', detail: '21 and 22' },
+      ],
+      ticket: 'Show ticket',
+      ticketOpened: 'Ticket opened',
+      calendar: 'Add to calendar',
+      added: 'Added',
+      share: 'Share',
+      shared: 'Shared',
+    },
+    photoBook: {
+      section: 'Job in the background',
+      title: 'Making your photo book',
+      progress: (page: number, pages: number) => `Page ${page} of ${pages}, the one with the dog`,
+      note: 'Close the app if you like. We send one message when it is done.',
+      stopped: 'Stopped',
+    },
+    kitchen: {
+      title: 'Undo history',
+      steps: {
+        pantry: 'Deleted the pantry',
+        door: 'Made the door 90 cm',
+        window: 'Added a window',
+        sink: 'Moved the sink left',
+        start: 'Drew the kitchen',
+      },
+    },
+    trial: {
+      section: 'Trial ending',
+      title: 'Two days left to try it',
+      text: (day: string) =>
+        `On Tuesday ${day} we take $24 for the year. We send an email the day before.`,
+      ended: 'Trial ended',
+      kept: 'Good to have you',
+    },
+    limit: {
+      section: 'Limit reached',
+      title: 'Three notebooks are free',
+      text: 'You have used all three. They stay yours, and you can go on writing in them.',
+      upgrade: 'Unlimited for $2.50 a month',
+      upgradeOpened: 'To the shop',
+      archive: 'Archive one instead',
+      archiveOpened: 'Pick one',
+    },
+    rate: {
+      section: 'Rate the app',
+      title: 'How is it going so far?',
+      toStore: 'To the store',
+      sent: (stars: number) => `Sent with ${stars} ${stars === 1 ? 'star' : 'stars'}`,
+      neverAgain: 'We will not ask again',
+    },
+    devices: {
+      title: 'Signed-in devices',
+      list: (day: string) => ({
+        phone: { name: 'This phone', detail: 'Tallinn, now' },
+        laptop: { name: 'Work laptop', detail: 'Tallinn, yesterday at 17:40' },
+        tablet: { name: 'Old tablet', detail: `Riga, ${day}` },
+      }),
+    },
+    account: {
+      section: 'Type to confirm',
+      title: 'Delete your account',
+      text: (day: string) =>
+        `Your account will be deleted on ${day}. Sign in before then to keep it.`,
+      recipes: '312 recipes and their photos',
+      cookbook: 'The family cookbook, for all 5 of you',
+      receipts: 'Receipts stay, the law asks for it',
+      word: 'goodbye',
+      action: 'Delete in 30 days',
+      deleted: (day: string) => `Gone on ${day}`,
+    },
+    end: {
+      title: 'That was the last message.',
+      text: 'What goes wrong has a page of its own.',
+      toTop: 'Up we go',
+    },
+  },
+  ar: {
+    notices: {
+      title: 'تنبيهات',
+      closed: 'الورشة مغلقة يوم الاثنين.',
+      paid: 'وصلت الدفعة.',
+      expires: 'تنتهي صلاحية بطاقتك الشهر القادم.',
+      declined: 'رُفضت البطاقة. جرّب بطاقة أخرى.',
+    },
+    placeholder: 'أثناء التحميل',
+    empty: {
+      section: 'لا يوجد شيء',
+      title: 'لا محفوظات بعد',
+      text: 'المس القلب على أي إناء لتجده هنا.',
+      action: 'تصفّح المتجر',
+      opened: 'إلى المتجر',
+      letters: 'لا رسائل اليوم',
+    },
+    permission: {
+      section: 'طلب الإذن',
+      title: 'اعرف متى يُفتح الفرن',
+      text: 'نراسلك مرتين في الأسبوع على الأكثر.',
+      allowed: 'سيسألك الهاتف الآن',
+      later: 'ربما لاحقًا',
+    },
+    journey: {
+      section: 'صفحة النجاح',
+      title: 'حُجز مقعدك في قطار 7:32 ص',
+      facts: [
+        { term: 'القاهرة، الرصيف 11', detail: '7:32 ص' },
+        { term: 'طنطا', detail: '8:45 ص' },
+        { term: 'العربة', detail: '4' },
+        { term: 'المقاعد', detail: '21 و22' },
+      ],
+      ticket: 'عرض التذكرة',
+      ticketOpened: 'فُتحت التذكرة',
+      calendar: 'إضافة إلى التقويم',
+      added: 'تمت الإضافة',
+      share: 'مشاركة',
+      shared: 'تمت المشاركة',
+    },
+    photoBook: {
+      section: 'مهمة في الخلفية',
+      title: 'نجهّز ألبوم صورك',
+      progress: (page: number, pages: number) => `الصفحة ${page} من ${pages}، صفحة القطة`,
+      note: 'يمكنك إغلاق التطبيق. سنرسل إليك رسالة واحدة عند الانتهاء.',
+      stopped: 'تم الإيقاف',
+    },
+    kitchen: {
+      title: 'سجل التراجع',
+      steps: {
+        pantry: 'حذف غرفة المؤونة',
+        door: 'جعل عرض الباب 90 سم',
+        window: 'إضافة نافذة',
+        sink: 'نقل المغسلة إلى اليسار',
+        start: 'رسم المطبخ',
+      },
+    },
+    trial: {
+      section: 'نهاية الفترة التجريبية',
+      title: 'بقي يومان على نهاية التجربة',
+      text: (day: string) =>
+        `نحصّل 24 دولارًا عن السنة يوم الثلاثاء ${day}، ونذكّرك بالبريد الإلكتروني قبلها بيوم.`,
+      ended: 'انتهت التجربة',
+      kept: 'يسعدنا بقاؤك معنا',
+    },
+    limit: {
+      section: 'بلوغ الحد',
+      title: 'ثلاثة دفاتر مجانًا',
+      text: 'استخدمت الدفاتر الثلاثة كلها. تبقى لك، ويمكنك متابعة الكتابة فيها.',
+      upgrade: 'بلا حدود مقابل 2.50 دولار شهريًا',
+      upgradeOpened: 'إلى المتجر',
+      archive: 'أرشفة دفتر بدلًا من ذلك',
+      archiveOpened: 'اختر دفترًا',
+    },
+    rate: {
+      section: 'تقييم التطبيق',
+      title: 'ما رأيك حتى الآن؟',
+      toStore: 'إلى متجر التطبيقات',
+      sent: (stars: number) =>
+        `أُرسل تقييمك: ${arabicCount(stars, {
+          none: 'بلا نجوم',
+          one: 'نجمة واحدة',
+          two: 'نجمتان',
+          few: 'نجوم',
+          many: 'نجمة',
+          hundreds: 'نجمة',
+        })}`,
+      neverAgain: 'لن نسألك مرة أخرى',
+    },
+    devices: {
+      title: 'الأجهزة المتصلة بحسابك',
+      list: (day: string) => ({
+        phone: { name: 'هذا الهاتف', detail: 'عمّان، الآن' },
+        laptop: { name: 'حاسوب العمل', detail: 'عمّان، أمس 5:40 م' },
+        tablet: { name: 'الجهاز اللوحي القديم', detail: `بيروت، ${day}` },
+      }),
+    },
+    account: {
+      section: 'الكتابة للتأكيد',
+      title: 'حذف حسابك',
+      text: (day: string) => `يُحذف حسابك في ${day}. إن سجّلت الدخول قبل ذلك فلن يحدث شيء.`,
+      recipes: '312 وصفة مع صورها',
+      cookbook: 'كتاب طبخ العائلة، لديكم أنتم الخمسة',
+      receipts: 'تبقى الفواتير، فالقانون يطلبها',
+      word: 'مع السلامة',
+      action: 'حذف بعد 30 يومًا',
+      deleted: (day: string) => `يُحذف في ${day}`,
+    },
+    end: {
+      title: 'كانت هذه آخر رسالة.',
+      text: 'للمشكلات صفحة خاصة بها.',
+      toTop: 'إلى الأعلى',
+    },
+  },
+});
+
+export { messagesText };

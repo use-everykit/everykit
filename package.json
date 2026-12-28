@@ -1,0 +1,28 @@
+{
+  "name": "everykit-monorepo",
+  "private": true,
+  "license": "MIT",
+  "packageManager": "npm@10.9.8",
+  "engines": {
+    "node": ">=22"
+  },
+  "workspaces": [
+    "apps/docs",
+    "apps/gallery",
+    "packages/*"
+  ],
+  "scripts": {
+    "build": "turbo run build",
+    "docs": "npm start --workspace docs",
+    "gallery": "npm start --workspace gallery",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "lint": "turbo run lint",
+    "test": "turbo run test",
+    "typecheck": "turbo run typecheck"
+  },
+  "devDependencies": {
+    "prettier": "^3.10.3",
+    "turbo": "^2.11.17"
+  }
+}

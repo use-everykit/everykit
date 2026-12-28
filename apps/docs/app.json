@@ -1,0 +1,17 @@
+{
+  "expo": {
+    "name": "Everykit docs",
+    "slug": "everykit-docs",
+    "version": "1.0.0",
+    "platforms": ["web"],
+    "userInterfaceStyle": "automatic",
+    "web": {
+      "bundler": "metro",
+      "output": "static"
+    },
+    "plugins": [["expo-router", { "sitemap": false }], "expo-font"],
+    "experiments": {
+      "reactCompiler": true
+    }
+  }
+}

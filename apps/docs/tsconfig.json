@@ -1,0 +1,17 @@
+{
+  "extends": "@everykit/typescript-config/base.json",
+  "compilerOptions": {
+    "allowImportingTsExtensions": true,
+    "noEmit": true,
+    "paths": {
+      "@/app/*": ["./src/app/*"],
+      "@/catalog": ["./src/catalog"],
+      "@/components": ["./src/components"],
+      "@/home": ["./src/home"],
+      "@/reference/*": ["./src/reference/*"],
+      "@/theme": ["./src/theme"],
+      "@everykit/ui": ["../../packages/ui/src"]
+    }
+  },
+  "include": ["src", "scripts"]
+}

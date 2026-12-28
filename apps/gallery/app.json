@@ -1,0 +1,32 @@
+{
+  "expo": {
+    "name": "Everykit",
+    "slug": "everykit-gallery",
+    "version": "1.0.0",
+    "scheme": "everykit",
+    "userInterfaceStyle": "automatic",
+    "ios": {
+      "bundleIdentifier": "app.everykit.gallery",
+      "supportsTablet": true,
+      "infoPlist": {
+        "CFBundleLocalizations": ["en", "ar"]
+      }
+    },
+    "android": {
+      "package": "app.everykit.gallery"
+    },
+    "web": {
+      "bundler": "metro",
+      "output": "static"
+    },
+    "plugins": [
+      "expo-router",
+      "expo-font",
+      "expo-splash-screen",
+      "expo-status-bar"
+    ],
+    "experiments": {
+      "reactCompiler": true
+    }
+  }
+}

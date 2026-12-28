@@ -1,0 +1,29 @@
+{
+  "name": "gallery-mac",
+  "version": "0.0.0",
+  "private": true,
+  "scripts": {
+    "start": "react-native start",
+    "pods": "cd macos && RCT_NEW_ARCH_ENABLED=1 pod install",
+    "macos": "react-native run-macos",
+    "macos:release": "pkill -x EverykitMac; react-native run-macos --mode Release --no-packager"
+  },
+  "dependencies": {
+    "react": "19.2.0",
+    "react-native": "0.83.10",
+    "react-native-macos": "0.83.2",
+    "react-native-safe-area-context": "~5.11.1",
+    "react-native-svg": "15.16.0"
+  },
+  "devDependencies": {
+    "@babel/core": "^7.25.2",
+    "@babel/runtime": "^7.25.0",
+    "@react-native-community/cli": "20.0.0",
+    "@react-native/babel-preset": "0.83.10",
+    "@react-native/metro-config": "0.83.10",
+    "babel-plugin-react-compiler": "^1.0.0"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}
