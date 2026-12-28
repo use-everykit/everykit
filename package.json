@@ -1,5 +1,6 @@
 {
   "name": "everykit-monorepo",
+  "version": "0.1.0",
   "private": true,
   "license": "MIT",
   "packageManager": "npm@10.9.8",

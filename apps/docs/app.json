@@ -2,7 +2,7 @@
   "expo": {
     "name": "Everykit docs",
     "slug": "everykit-docs",
-    "version": "1.0.0",
+    "version": "0.1.0",
     "platforms": ["web"],
     "userInterfaceStyle": "automatic",
     "web": {
