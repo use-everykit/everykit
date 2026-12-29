@@ -170,7 +170,7 @@ describe('The desktop app', () => {
 
   it('opens again where it was closed', async () => {
     await app.evaluate(({ BrowserWindow }) =>
-      BrowserWindow.getAllWindows()[0]?.setBounds({ x: 60, y: 70, width: 900, height: 650 }),
+      BrowserWindow.getAllWindows()[0]?.setBounds({ x: 60, y: 70, width: 700, height: 500 }),
     );
     await page.waitForTimeout(300);
     const boundsOf = async (): Promise<unknown> =>
