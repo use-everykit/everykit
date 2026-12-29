@@ -1,7 +1,7 @@
 import { Fragment, memo, type FC, type ReactNode, type RefObject } from 'react';
 import { StyleSheet, View, type HostInstance, type ViewProps } from 'react-native';
 
-import { formatDay, gapForRing, Text } from '../base';
+import { BUTTON_GAP, formatDay, gapForRing, Text } from '../base';
 import { useLocale } from '../theme';
 import { monthGrid, weekdaysFrom, type Weekday } from './day';
 import { useColumnNames } from './useColumnNames';
@@ -83,7 +83,7 @@ const MonthGrid: FC<MonthGridProps> = ({
 
 const styles = StyleSheet.create({
   weeks: { gap: gapForRing(5) },
-  week: { flexDirection: 'row', gap: gapForRing(0) },
+  week: { flexDirection: 'row', gap: BUTTON_GAP },
   name: { flex: 1, textAlign: 'center' },
   gap: { flex: 1 },
 });

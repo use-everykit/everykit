@@ -1,7 +1,7 @@
 import { memo, type FC } from 'react';
 import { StyleSheet, View } from 'react-native';
 
-import { gapForRing, Pressable, Text, toggled, useRoomForWords, useStableHandler } from '../base';
+import { BUTTON_GAP, Pressable, Text, toggled, useRoomForWords, useStableHandler } from '../base';
 import { Icon, type IconName } from '../icons';
 import { useTheme } from '../theme';
 
@@ -148,7 +148,7 @@ const FileTree: FC<FileTreeProps> = ({ label, nodes, open, onOpenChange, value, 
 };
 
 const styles = StyleSheet.create({
-  rows: { gap: gapForRing(0) },
+  rows: { gap: BUTTON_GAP },
   row: {
     minHeight: 46,
     flexDirection: 'row',

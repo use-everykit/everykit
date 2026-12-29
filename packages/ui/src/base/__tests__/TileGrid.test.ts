@@ -24,6 +24,11 @@ describe('placeInGrid', () => {
     expect(all).toEqual(['topStart', '', 'topEnd bottomEnd', 'bottomStart', 'bottomEnd']);
   });
 
+  it('leaves the row above a stretched tile square', () => {
+    expect(placeInGrid(ALONE, 5, 11, 6, true)).toMatchObject({ topEnd: true, bottomEnd: false });
+    expect(placeInGrid(ALONE, 10, 11, 6, true)).toMatchObject({ topEnd: false, bottomEnd: true });
+  });
+
   it('rounds both ends of a single row', () => {
     expect(corners(1, 2, 4)).toBe('topEnd bottomEnd');
   });

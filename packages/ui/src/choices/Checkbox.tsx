@@ -1,7 +1,7 @@
 import { type FC } from 'react';
 import { StyleSheet, View } from 'react-native';
 
-import { CheckMark, Choice, RING_ROOM, Text } from '../base';
+import { BUTTON_GAP, CheckMark, Choice, RING_ROOM, Text } from '../base';
 
 interface CheckboxProps {
   readonly children: string;
@@ -36,7 +36,14 @@ const Checkbox: FC<CheckboxProps> = ({ children, detail, checked, onChange, disa
 };
 
 const styles = StyleSheet.create({
-  row: { ...RING_ROOM, minHeight: 44, flexDirection: 'row', alignItems: 'center', gap: 13 },
+  row: {
+    ...RING_ROOM,
+    marginVertical: BUTTON_GAP / 2,
+    minHeight: 44,
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 13,
+  },
   text: { flexShrink: 1 },
 });
 

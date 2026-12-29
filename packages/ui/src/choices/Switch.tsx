@@ -1,7 +1,7 @@
 import { type FC } from 'react';
 import { StyleSheet, View } from 'react-native';
 
-import { Choice, RING_ROOM, Text } from '../base';
+import { BUTTON_GAP, Choice, RING_ROOM, Text } from '../base';
 import { useTheme } from '../theme';
 
 interface SwitchProps {
@@ -41,7 +41,14 @@ const Switch: FC<SwitchProps> = ({ children, value, onChange, disabled = false }
 };
 
 const styles = StyleSheet.create({
-  row: { ...RING_ROOM, minHeight: 44, flexDirection: 'row', alignItems: 'center', gap: 13 },
+  row: {
+    ...RING_ROOM,
+    marginVertical: BUTTON_GAP / 2,
+    minHeight: 44,
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 13,
+  },
   label: { flex: 1 },
   track: {
     width: 54,

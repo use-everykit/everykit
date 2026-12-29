@@ -1,7 +1,7 @@
 import { memo, type FC, type ReactElement } from 'react';
 import { StyleSheet, View } from 'react-native';
 
-import { Choice, gapForRing, radioKeys, tabStop, Text } from '../base';
+import { BUTTON_GAP, Choice, radioKeys, tabStop, Text } from '../base';
 import { Icon } from '../icons';
 import { useLabels, useTheme } from '../theme';
 
@@ -133,7 +133,7 @@ const PlanCompare = <Value extends string>({
 };
 
 const styles = StyleSheet.create({
-  row: { flexDirection: 'row', gap: gapForRing(0) },
+  row: { flexDirection: 'row', gap: BUTTON_GAP },
   plan: { flex: 1, gap: 2, paddingHorizontal: 6, paddingVertical: 14 },
   feature: { paddingHorizontal: 14, paddingTop: 10, paddingBottom: 2 },
   cell: {

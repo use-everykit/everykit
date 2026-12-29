@@ -3,7 +3,7 @@ import { StyleSheet, View } from 'react-native';
 
 import { Menu, type IconAction, type MenuItem } from '../actions';
 import {
-  gapForRing,
+  BUTTON_GAP,
   PART_GAP,
   PlaceContext,
   Pressable,
@@ -113,7 +113,8 @@ const TabBar = <Value extends string>({
   const leastTab = useScript().isJoined ? JOINED_MIN_TAB : MIN_TAB;
   const isSide = placement === 'side';
   const buttons = options.length + (action === undefined ? 0 : 1);
-  const hasLabels = !isSide && room >= buttons * leastTab + (MARGIN + PADDING) * 2;
+  const hasLabels =
+    !isSide && room >= buttons * (leastTab + BUTTON_GAP) - BUTTON_GAP + (MARGIN + PADDING) * 2;
   const middle = Math.ceil(options.length / 2);
 
   const select = (index: number): void => {
@@ -195,8 +196,8 @@ const TabBar = <Value extends string>({
 const styles = StyleSheet.create({
   area: { gap: PART_GAP, paddingHorizontal: MARGIN },
   above: { overflow: 'hidden', borderTopStartRadius: RADIUS, borderTopEndRadius: RADIUS },
-  bar: { flexDirection: 'row', gap: gapForRing(0), borderRadius: RADIUS, padding: PADDING },
-  sideBar: { justifyContent: 'center', gap: PART_GAP, paddingEnd: PADDING },
+  bar: { flexDirection: 'row', gap: BUTTON_GAP, borderRadius: RADIUS, padding: PADDING },
+  sideBar: { justifyContent: 'center', gap: BUTTON_GAP, paddingEnd: PADDING },
   share: { flex: 1 },
   sideFace: { minWidth: 48 },
   face: {

@@ -2,8 +2,8 @@ import { memo, type FC, type ReactElement } from 'react';
 import { StyleSheet, View } from 'react-native';
 
 import {
+  BUTTON_GAP,
   Choice,
-  PART_GAP,
   radioKeys,
   Text,
   usePlaceStyle,
@@ -183,7 +183,7 @@ const VariantGrid = <Row extends string, Column extends string>({
 };
 
 const styles = StyleSheet.create({
-  grid: { gap: PART_GAP },
+  grid: { gap: BUTTON_GAP },
   column: { flex: 1, paddingBottom: 4, textAlign: 'center' },
   row: { flexDirection: 'row', alignItems: 'center', gap: 8 },
   color: { width: 18, height: 18, borderRadius: 6, borderWidth: 1 },

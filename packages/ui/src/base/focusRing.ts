@@ -33,10 +33,13 @@ const RING_REACH: number = 6;
 /** A `gap` between buttons, wide enough on a TV for the ring around one of them. */
 const gapForRing = (gap: number): number => (Platform.isTV ? Math.max(gap, RING_REACH) : gap);
 
+/** Between buttons that are not joined, so that the pointer on one does not run into the next. */
+const BUTTON_GAP: number = gapForRing(4);
+
 /** The ring without its color, which depends on the theme. */
 const RING: ViewStyle = { ...IN_FRONT, outlineStyle: 'solid', outlineWidth: 3 };
 
 /** Shows where the remote of a TV or a keyboard is. A browser has its own way, see pointerCss.ts. */
 const focusRing = ({ ink }: Pick<Colors, 'ink'>): ViewStyle => ({ ...RING, outlineColor: ink });
 
-export { focusRing, gapForRing, OVER_RING, RING, RING_INSIDE, RING_ROOM };
+export { BUTTON_GAP, focusRing, gapForRing, OVER_RING, RING, RING_INSIDE, RING_ROOM };

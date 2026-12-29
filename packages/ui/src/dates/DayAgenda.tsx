@@ -1,7 +1,7 @@
 import { memo, type FC } from 'react';
 import { StyleSheet, View } from 'react-native';
 
-import { gapForRing, Pressable, Text, useStableHandler } from '../base';
+import { BUTTON_GAP, Pressable, Text, useStableHandler } from '../base';
 import { useFontScale, useLabels, useLocale, useScript, useTheme } from '../theme';
 import { eventColors, type EventLook } from './eventLook';
 import { formatShortTime, formatTime } from './format';
@@ -38,9 +38,8 @@ interface EventProps extends HoursProps, Lane {
 }
 
 const HOUR_HEIGHT: number = 74;
-const EVENT_GAP: number = gapForRing(2);
 const NAMES_WIDTH: number = 54;
-const PADDING: number = 6;
+const PADDING: number = 5;
 /** How high a line is at least, for a title and for a time. */
 const TITLE = { size: 17, line: 24 } as const;
 const TIME = { size: 14.5, line: 20.5 } as const;
@@ -51,7 +50,7 @@ const Event: FC<EventProps> = ({ event, lane, lanes, start, end, hourHeight, onP
   const locale = useLocale();
   const { background, foreground } = eventColors[event.look ?? 'plain'];
   const from = Math.max(start, toMinutes(event.from));
-  const height = ((Math.min(end, toMinutes(event.until)) - from) / HOUR) * hourHeight - EVENT_GAP;
+  const height = ((Math.min(end, toMinutes(event.until)) - from) / HOUR) * hourHeight - BUTTON_GAP;
   const fontScale = useFontScale();
   const { minLineHeight } = useScript();
   const lineOf = ({ size, line }: typeof TITLE | typeof TIME): number =>
@@ -67,7 +66,7 @@ const Event: FC<EventProps> = ({ event, lane, lanes, start, end, hourHeight, onP
         styles.event,
         titleLines < 1 && styles.short,
         {
-          top: ((from - start) / HOUR) * hourHeight + EVENT_GAP / 2,
+          top: ((from - start) / HOUR) * hourHeight + BUTTON_GAP / 2,
           height,
           start: `${(lane / lanes) * 100}%`,
           end: `${((lanes - lane - 1) / lanes) * 100}%`,
@@ -169,13 +168,19 @@ const styles = StyleSheet.create({
   event: {
     position: 'absolute',
     overflow: 'hidden',
-    marginHorizontal: gapForRing(0) / 2,
-    paddingHorizontal: 14,
+    marginHorizontal: BUTTON_GAP / 2,
+    paddingHorizontal: 12,
     paddingVertical: PADDING,
   },
-  /** Leaves a gap between lanes without changing where the text wraps. */
-  fill: { position: 'absolute', top: 0, bottom: 0, start: 1, end: 1, borderRadius: 13 },
-  short: { flexDirection: 'row', flexWrap: 'wrap', columnGap: 8, paddingVertical: 2 },
+  fill: { position: 'absolute', top: 0, bottom: 0, start: 0, end: 0, borderRadius: 13 },
+  short: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    alignItems: 'center',
+    alignContent: 'center',
+    columnGap: 8,
+    paddingVertical: 2,
+  },
   title: { flexShrink: 1 },
   pressed: { opacity: 0.75 },
   now: {

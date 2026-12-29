@@ -1,7 +1,7 @@
 import { type FC, type ReactElement } from 'react';
 import { Platform, StyleSheet, View, type TextProps } from 'react-native';
 
-import { gapForRing, Text } from '../base';
+import { BUTTON_GAP, gapForRing, Text } from '../base';
 import { useFontScale } from '../theme';
 import { directionOf, wordClusters, type Word } from './wordClusters';
 
@@ -52,7 +52,7 @@ const FlowingText: FC<FlowingTextProps> = ({ pieces }) => {
 const styles = StyleSheet.create({
   lines: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center' },
   cluster: { maxWidth: '100%', flexDirection: 'row', alignItems: 'center' },
-  control: { flexShrink: 1, marginHorizontal: gapForRing(0) },
+  control: { flexShrink: 1, marginHorizontal: gapForRing(0), marginVertical: BUTTON_GAP / 2 },
   word: { flexShrink: 1, fontSize: 21, lineHeight: 32, letterSpacing: -0.3 },
 });
 

@@ -3,6 +3,7 @@ import { StyleSheet, View } from 'react-native';
 
 import {
   ALONE,
+  BUTTON_GAP,
   PlaceContext,
   Pressable,
   RING_INSIDE,
@@ -94,7 +95,7 @@ const Tabs = <Value extends string>({
 
 const styles = StyleSheet.create({
   scroll: { flexGrow: 0 },
-  tabs: { flexDirection: 'row', gap: 2 },
+  tabs: { flexDirection: 'row', gap: BUTTON_GAP },
   tab: {
     outlineOffset: RING_INSIDE,
     minHeight: 46,

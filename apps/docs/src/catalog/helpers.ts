@@ -99,6 +99,11 @@ const helpers: CatalogGroup = {
         'The space between the parts of a `Group` in points, for when you work out a height yourself.',
       keywords: 'spacing gap group constant list height',
     },
+    BUTTON_GAP: {
+      summary:
+        'The space between buttons that are not joined, so that the pointer on one does not run into the next.',
+      keywords: 'spacing gap buttons menu list hover constant',
+    },
     gapForRing: {
       summary:
         'Widens the gap between buttons on a TV, so that the focus ring of one does not touch the next.',

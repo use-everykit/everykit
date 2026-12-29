@@ -19,7 +19,7 @@ const HintExample: FC = () => (
 );
 
 const styles = StyleSheet.create({
-  row: { flexDirection: 'row', alignItems: 'center' },
+  row: { flexDirection: 'row', alignItems: 'center', gap: 6 },
   price: { marginStart: 'auto' },
 });
 

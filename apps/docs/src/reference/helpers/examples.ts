@@ -1,6 +1,7 @@
 import { type FC } from 'react';
 
 import { ArabicLabelsExample } from './ArabicLabelsExample';
+import { ButtonGapExample } from './BUTTON_GAPExample';
 import { CenteredOnTvExample } from './CenteredOnTvExample';
 import { CentersRowsOnTvExample } from './CentersRowsOnTvExample';
 import { ClaimKeysExample } from './ClaimKeysExample';
@@ -55,6 +56,7 @@ const examples: Readonly<Record<string, FC>> = {
   closestTextSize: ClosestTextSizeExample,
   drawings: DrawingsExample,
   PART_GAP: PartGapExample,
+  BUTTON_GAP: ButtonGapExample,
   gapForRing: GapForRingExample,
   RING_ROOM: RingRoomExample,
   OVER_RING: OverRingExample,

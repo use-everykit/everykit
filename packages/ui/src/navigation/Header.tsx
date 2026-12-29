@@ -2,7 +2,7 @@ import { type FC } from 'react';
 import { StyleSheet, View } from 'react-native';
 
 import { IconButton, type IconAction } from '../actions';
-import { gapForRing, Text, useInsets, useRoom } from '../base';
+import { BUTTON_GAP, Text, useInsets, useRoom } from '../base';
 import { useLabels, useTheme } from '../theme';
 
 interface HeaderProps {
@@ -15,7 +15,6 @@ interface HeaderProps {
 }
 
 const BUTTON: number = 44;
-const BUTTON_GAP: number = gapForRing(0);
 const PADDING: number = 6;
 const MIN_TITLE: number = 90;
 

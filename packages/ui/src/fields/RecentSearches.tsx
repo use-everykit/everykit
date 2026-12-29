@@ -2,7 +2,7 @@ import { memo, type FC } from 'react';
 import { StyleSheet, View } from 'react-native';
 
 import { Button, IconButton } from '../actions';
-import { gapForRing, Pressable, RING_ROOM, Text, useStableHandler } from '../base';
+import { BUTTON_GAP, gapForRing, Pressable, RING_ROOM, Text, useStableHandler } from '../base';
 import { Icon } from '../icons';
 import { useLabels, useTheme } from '../theme';
 
@@ -72,9 +72,9 @@ const styles = StyleSheet.create({
   row: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: gapForRing(0),
+    gap: BUTTON_GAP,
     borderBottomWidth: 1,
-    paddingVertical: gapForRing(0),
+    paddingVertical: gapForRing(2),
   },
   text: {
     ...RING_ROOM,

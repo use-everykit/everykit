@@ -1,7 +1,15 @@
 import { memo, type FC, type ReactElement } from 'react';
 import { StyleSheet, View, type StyleProp, type ViewStyle } from 'react-native';
 
-import { Choice, gapForRing, Text, useNumber, useStableHandler, type IconOption } from '../base';
+import {
+  BUTTON_GAP,
+  Choice,
+  gapForRing,
+  Text,
+  useNumber,
+  useStableHandler,
+  type IconOption,
+} from '../base';
 import { Icon, type IconName } from '../icons';
 import { useTheme } from '../theme';
 
@@ -93,7 +101,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     flexWrap: 'wrap',
     alignSelf: 'flex-start',
-    gap: gapForRing(0),
+    gap: BUTTON_GAP,
     borderWidth: 1.5,
     borderRadius: 23 + PADDING,
     padding: PADDING,

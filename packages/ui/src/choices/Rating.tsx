@@ -1,7 +1,7 @@
 import { memo, type FC } from 'react';
 import { StyleSheet, View } from 'react-native';
 
-import { Choice, gapForRing, radioKeys, useStableHandler } from '../base';
+import { BUTTON_GAP, Choice, radioKeys, useStableHandler } from '../base';
 import { Icon } from '../icons';
 import { useLabels } from '../theme';
 
@@ -110,7 +110,7 @@ const Rating: FC<RatingProps> = ({ label, value, onChange, max = 5, size = 'medi
 
 const styles = StyleSheet.create({
   stars: { flexDirection: 'row', alignSelf: 'flex-start', flexWrap: 'wrap' },
-  choices: { gap: gapForRing(0) },
+  choices: { gap: BUTTON_GAP },
   choice: { minWidth: 44, minHeight: 44, alignItems: 'center', justifyContent: 'center' },
   partOfStar: { position: 'absolute', start: 0, top: 0, overflow: 'hidden' },
 });

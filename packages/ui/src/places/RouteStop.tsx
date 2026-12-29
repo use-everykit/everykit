@@ -1,7 +1,7 @@
 import { type FC, type ReactNode } from 'react';
 import { Platform, StyleSheet, View } from 'react-native';
 
-import { gapForRing, Pressable, Text, usePlaceStyle } from '../base';
+import { BUTTON_GAP, Pressable, Text, usePlaceStyle } from '../base';
 import { useTheme } from '../theme';
 
 interface RouteStopProps {
@@ -71,7 +71,7 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     // On a TV it keeps the ring off the marks.
     marginStart: Platform.isTV ? -2 : -6,
-    marginEnd: gapForRing(0),
+    marginEnd: BUTTON_GAP,
     paddingHorizontal: 12,
     paddingVertical: 8,
   },

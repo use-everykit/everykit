@@ -1,7 +1,7 @@
 import { memo, type FC } from 'react';
 import { StyleSheet, View } from 'react-native';
 
-import { Choice, gapForRing, numberFormatter, radioKeys, Text, useStableHandler } from '../base';
+import { BUTTON_GAP, Choice, numberFormatter, radioKeys, Text, useStableHandler } from '../base';
 import { Icon } from '../icons';
 import { useLabels, useLocale, useTheme } from '../theme';
 import { averageRating } from './ratings';
@@ -106,7 +106,7 @@ const RatingBreakdown: FC<RatingBreakdownProps> = ({ label, counts, value, onCha
 const styles = StyleSheet.create({
   breakdown: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: 12 },
   average: { flexGrow: 1 },
-  rows: { flexGrow: 10, flexBasis: 200, gap: gapForRing(0) },
+  rows: { flexGrow: 10, flexBasis: 200, gap: BUTTON_GAP },
   row: {
     minHeight: 44,
     flexDirection: 'row',

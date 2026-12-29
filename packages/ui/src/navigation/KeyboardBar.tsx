@@ -2,7 +2,7 @@ import { type FC } from 'react';
 import { StyleSheet, View } from 'react-native';
 
 import { Button, IconButton } from '../actions';
-import { gapForRing, Text } from '../base';
+import { BUTTON_GAP, Text } from '../base';
 import { useLabels, useTheme } from '../theme';
 
 interface KeyboardBarProps {
@@ -57,7 +57,7 @@ const styles = StyleSheet.create({
     flexWrap: 'wrap',
     alignContent: 'center',
     alignItems: 'center',
-    gap: gapForRing(2),
+    gap: BUTTON_GAP,
     paddingHorizontal: 6,
     paddingVertical: 4,
   },

@@ -1,7 +1,7 @@
 import { memo, type FC, type ReactElement } from 'react';
 import { StyleSheet, View } from 'react-native';
 
-import { Choice, radioKeys, tabStop, Text, useRoom, useStableHandler } from '../base';
+import { BUTTON_GAP, Choice, radioKeys, tabStop, Text, useRoom, useStableHandler } from '../base';
 import { Icon, type IconName } from '../icons';
 import { useLabels, useTheme } from '../theme';
 import { Card } from './Card';
@@ -48,35 +48,37 @@ const Badge: FC<BadgeProps> = ({
   const labels = useLabels();
 
   return (
-    <Choice
-      role="radio"
-      label={`${label}, ${earned ? labels.done : labels.notDone}`}
-      checked={isChosen}
-      isTabStop={isTabStop}
-      onPress={() => onPick(index)}
-      style={[styles.badge, isRoomy ? styles.third : styles.half]}
-    >
-      <View style={[styles.outline, { borderColor: isChosen ? colors.primary : 'transparent' }]}>
-        <View
-          style={[
-            styles.shape,
-            earned
-              ? { backgroundColor: colors.accent }
-              : [styles.missing, { borderColor: colors.line }],
-          ]}
-        >
-          <Icon
-            name={icon}
-            variant={earned ? 'tint' : 'line'}
-            size={38}
-            color={earned ? 'onAccent' : 'muted'}
-          />
+    <View style={[styles.place, isRoomy ? styles.third : styles.half]}>
+      <Choice
+        role="radio"
+        label={`${label}, ${earned ? labels.done : labels.notDone}`}
+        checked={isChosen}
+        isTabStop={isTabStop}
+        onPress={() => onPick(index)}
+        style={styles.badge}
+      >
+        <View style={[styles.outline, { borderColor: isChosen ? colors.primary : 'transparent' }]}>
+          <View
+            style={[
+              styles.shape,
+              earned
+                ? { backgroundColor: colors.accent }
+                : [styles.missing, { borderColor: colors.line }],
+            ]}
+          >
+            <Icon
+              name={icon}
+              variant={earned ? 'tint' : 'line'}
+              size={38}
+              color={earned ? 'onAccent' : 'muted'}
+            />
+          </View>
         </View>
-      </View>
-      <Text variant="small" weight={isChosen ? 'semibold' : 'regular'} style={styles.label}>
-        {label}
-      </Text>
-    </Choice>
+        <Text variant="small" weight={isChosen ? 'semibold' : 'regular'} style={styles.label}>
+          {label}
+        </Text>
+      </Choice>
+    </View>
   );
 };
 
@@ -128,7 +130,8 @@ const styles = StyleSheet.create({
   badges: { flexDirection: 'row', flexWrap: 'wrap', rowGap: 12 },
   third: { width: '33.33%' },
   half: { width: '50%' },
-  badge: { alignItems: 'center', gap: 4, paddingHorizontal: 4 },
+  place: { paddingHorizontal: BUTTON_GAP / 2 },
+  badge: { alignItems: 'center', gap: 4, paddingHorizontal: 2 },
   outline: {
     maxWidth: '100%',
     borderWidth: 3,

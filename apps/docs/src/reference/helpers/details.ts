@@ -138,9 +138,16 @@ const details: Readonly<Record<string, Details>> = {
     notes: ['It is 2 points, and 6 on a TV to make room for the focus ring.'],
     related: ['Group', 'gapForRing', 'usePlaceStyle'],
   },
+  BUTTON_GAP: {
+    notes: [
+      'It is 4 points, and 6 on a TV to make room for the focus ring.',
+      'The rows and tabs of the library already have it. Use it as the `gap` of a menu that you build yourself.',
+    ],
+    related: ['PART_GAP', 'gapForRing', 'SideMenu', 'Pressable'],
+  },
   gapForRing: {
     notes: ['On a TV the gap is at least 6 points. Elsewhere you get back the number you pass.'],
-    related: ['PART_GAP', 'RING_ROOM', 'Pressable'],
+    related: ['BUTTON_GAP', 'PART_GAP', 'RING_ROOM', 'Pressable'],
   },
   RING_ROOM: {
     notes: [

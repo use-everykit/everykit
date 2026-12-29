@@ -36,7 +36,7 @@ export {
 } from './place';
 export { plainText } from './plainText';
 export { useArrows } from './useArrows';
-export { gapForRing, OVER_RING, RING_INSIDE, RING_ROOM } from './focusRing';
+export { BUTTON_GAP, gapForRing, OVER_RING, RING_INSIDE, RING_ROOM } from './focusRing';
 export { dragArea } from './dragArea';
 export { focusMark, pressMark } from './pointerCss';
 export { PointerStyles } from './PointerStyles';

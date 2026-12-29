@@ -1,7 +1,7 @@
 import { memo, type FC } from 'react';
 import { StyleSheet, View } from 'react-native';
 
-import { gapForRing, Pressable, RING_ROOM, Text, useStableHandler } from '../base';
+import { BUTTON_GAP, Pressable, RING_ROOM, Text, useStableHandler } from '../base';
 import { indexAt, type Playback } from './playback';
 
 interface LyricsLine {
@@ -63,7 +63,7 @@ const Lyrics: FC<LyricsProps> = ({ lines, position, onSeek }) => {
 };
 
 const styles = StyleSheet.create({
-  lines: { gap: gapForRing(0) },
+  lines: { gap: BUTTON_GAP },
   line: { ...RING_ROOM, minHeight: 48, justifyContent: 'center', paddingVertical: 4 },
   pressed: { opacity: 0.75 },
 });

@@ -2,8 +2,8 @@ import { memo, type FC, type ReactElement } from 'react';
 import { StyleSheet, View } from 'react-native';
 
 import {
+  BUTTON_GAP,
   Choice,
-  PART_GAP,
   Text,
   toggled,
   usePlaceStyle,
@@ -132,7 +132,7 @@ const PermissionGrid = <Action extends string, Name extends string>({
 };
 
 const styles = StyleSheet.create({
-  grid: { gap: PART_GAP },
+  grid: { gap: BUTTON_GAP },
   column: { flex: 1, paddingBottom: 4 },
   role: { textAlign: 'center' },
   cell: { minHeight: 52, alignItems: 'center', justifyContent: 'center', padding: 4 },

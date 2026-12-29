@@ -4,6 +4,7 @@ import { Platform, StyleSheet } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import {
+  BUTTON_GAP,
   FocusArea,
   Icon,
   Pressable,
@@ -94,7 +95,7 @@ const SidePages: FC = () => {
 
 const styles = StyleSheet.create({
   side: { width: 272 },
-  links: { gap: Platform.isTV ? 6 : 2, paddingHorizontal: 12 },
+  links: { gap: BUTTON_GAP, paddingHorizontal: 12 },
   name: { alignSelf: 'flex-start', paddingHorizontal: 12, paddingBottom: 12 },
   link: {
     minHeight: 44,

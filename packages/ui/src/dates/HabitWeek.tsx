@@ -1,5 +1,5 @@
 import { memo, type FC } from 'react';
-import { StyleSheet, View } from 'react-native';
+import { Platform, StyleSheet, View } from 'react-native';
 
 import { Choice, formatDay, gapForRing, Text, useStableHandler } from '../base';
 import { Icon, type IconName } from '../icons';
@@ -57,7 +57,13 @@ const Day: FC<DayProps> = ({
   const end = joinsAfter ? 0 : CORNER;
 
   return (
-    <View style={[styles.cell, !joinsBefore && styles.gapBefore, !joinsAfter && styles.gapAfter]}>
+    <View
+      style={[
+        styles.cell,
+        joinsBefore ? styles.joined : styles.gapBefore,
+        !joinsAfter && styles.gapAfter,
+      ]}
+    >
       <Choice
         role="checkbox"
         label={`${name}, ${formatDay(day, locale, { weekday: 'long' })}`}
@@ -141,8 +147,10 @@ const styles = StyleSheet.create({
   nameText: { flexShrink: 1 },
   week: { flexDirection: 'row', gap: gapForRing(0) },
   cell: { flex: 1 },
-  gapBefore: { paddingStart: 1 },
-  gapAfter: { paddingEnd: 1 },
+  // Closes the hairline that rounding leaves between two days in a row.
+  joined: { marginStart: Platform.isTV ? 0 : -0.5 },
+  gapBefore: { paddingStart: 2 },
+  gapAfter: { paddingEnd: 2 },
   day: { minHeight: 46, alignItems: 'center', justifyContent: 'center' },
 });
 

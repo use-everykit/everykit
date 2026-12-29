@@ -39,6 +39,7 @@ export {
   type ToolbarProps,
 } from './actions';
 export {
+  BUTTON_GAP,
   centeredOnTv,
   centersRowsOnTv,
   claimKeys,

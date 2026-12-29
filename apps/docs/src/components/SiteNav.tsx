@@ -1,8 +1,8 @@
 import { usePathname } from 'expo-router';
-import { memo, useEffect, useRef, type FC } from 'react';
+import { memo, useEffect, useRef, type CSSProperties, type FC } from 'react';
 import { StyleSheet, View } from 'react-native';
 
-import { Icon, Text, useTheme, type IconName } from '@everykit/ui';
+import { BUTTON_GAP, Icon, Text, useTheme, type IconName } from '@everykit/ui';
 
 import { GROUPS, GUIDES, pagesOf, PLATFORMS, type CatalogGroup, type GuidePage } from '@/catalog';
 
@@ -31,12 +31,15 @@ interface NavGroupProps {
   readonly pathname: string;
 }
 
+/** A real list, which takes no style sheet of React Native. */
+const ITEM: CSSProperties = { marginBottom: BUTTON_GAP };
+
 const NavLink: FC<NavLinkProps> = memo(({ title, path, isOpen, icon }) => {
   const { colors } = useTheme();
   const color = isOpen ? 'onTint' : icon === undefined ? 'muted' : 'ink';
 
   return (
-    <li>
+    <li style={ITEM}>
       <PageLink
         href={path}
         isOpen={isOpen}

@@ -11,11 +11,18 @@ interface TileGridProps extends Omit<ViewProps, 'style'> {
   readonly children: ReactNode;
 }
 
-const placeInGrid = (grid: Place, index: number, count: number, columns: number): Place => {
+const placeInGrid = (
+  grid: Place,
+  index: number,
+  count: number,
+  columns: number,
+  fillsLastRow: boolean = false,
+): Place => {
   const isFirstRow = index < columns;
   const isRowStart = index % columns === 0;
   const isRowEnd = index % columns === columns - 1 || index === count - 1;
-  const hasNoneBelow = index + columns >= count;
+  const isLastRow = Math.floor(index / columns) === Math.floor((count - 1) / columns);
+  const hasNoneBelow = isLastRow || (!fillsLastRow && index + columns >= count);
   return samePlace({
     topStart: grid.topStart && index === 0,
     topEnd: grid.topEnd && isFirstRow && isRowEnd,
@@ -44,7 +51,7 @@ const TileGrid: FC<TileGridProps> = ({ columns, fillsLastRow = false, children, 
                 key={isValidElement(tile) ? tile.key : index}
                 style={[styles.place, isStretched && { flex: columns - column }]}
               >
-                <PlaceContext value={placeInGrid(grid, index, tiles.length, columns)}>
+                <PlaceContext value={placeInGrid(grid, index, tiles.length, columns, fillsLastRow)}>
                   {tile}
                 </PlaceContext>
               </View>
