@@ -25,6 +25,8 @@ const variables: Colors = {
   badTint: 'var(--badTint)',
   note: 'var(--note)',
   noteTint: 'var(--noteTint)',
+  scrim: 'var(--scrim)',
+  hover: 'var(--hover)',
 };
 
 const BASE: Theme = themes.aubergine;

@@ -87,7 +87,7 @@ const ReferencePage: FC<ReferencePageProps> = ({ group, slug, api, examples, det
       />
       <Section title="Example">
         {Example !== undefined && (
-          <Preview name={name}>
+          <Preview>
             <Example />
           </Preview>
         )}

@@ -107,8 +107,9 @@ npx expo run:android
     </Section>
     <Section title="Keep your brand">
       <Prose>
-        `createTheme` makes light and dark colors from one color. Corners and fonts are optional.
-        [Fonts](/guides/fonts) shows how to load the files.
+        `createTheme` makes light and dark colors from one color. If your brand has more, pass them
+        as `light` and `dark`. [Themes](/guides/themes) lists every color. [Fonts](/guides/fonts)
+        shows how to load the files.
       </Prose>
       <Code title="theme.ts">{THEME}</Code>
       <Prose>

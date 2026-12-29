@@ -3,23 +3,34 @@ import { type Details } from '@/catalog';
 const details: Readonly<Record<string, Details>> = {
   createTheme: {
     notes: [
-      '`brand` and `accent` have to be hex colors with six digits. Anything else throws an error.',
+      '`brand` and `accent` have to be hex colors with three or six digits, such as `#4a1942`. Anything else throws an error.',
+      '`light` and `dark` replace single colors. The rest is worked out from the brand color.',
       'Call it outside of your components, so that the colors are worked out once.',
       'Corners you leave out are 17 points on the outside and 4 where parts of a group meet.',
     ],
-    related: ['themes', 'EverykitProvider', 'useTheme', 'contrast'],
+    related: ['extendTheme', 'themes', 'EverykitProvider', 'contrast'],
+  },
+  extendTheme: {
+    notes: [
+      'It returns a new theme and leaves the one you pass as it is.',
+      'When a new `primary`, `accent`, `tint` or `bad` makes the text on it hard to read, the text color changes too, unless you pass one.',
+      'Colors can be hex, a name or `rgb()`. The contrast can only be checked for hex colors.',
+      '[Theme maker](/guides/theme-maker) shows your changes as you make them and writes the code.',
+    ],
+    related: ['themes', 'createTheme', 'contrast', 'useTheme'],
   },
   themes: {
     notes: [
       'The provider uses `themes.aubergine` when it gets no theme.',
-      'To change the corners or the fonts of one, spread it, such as `{ ...themes.moss, corners: { outer: 8, joined: 2 } }`.',
+      'To change colors, corners or fonts of one, use `extendTheme`.',
+      '`mono` is black and white. `mono` and `midnight` have a black page in dark mode.',
     ],
-    related: ['createTheme', 'EverykitProvider', 'useTheme'],
+    related: ['extendTheme', 'createTheme', 'EverykitProvider'],
   },
   contrast: {
     notes: [
       'WCAG asks for 4.5 for normal text, and for 3 for large text and icons.',
-      'Both colors have to be hex colors with six digits, such as `#4a1942`. Anything else throws an error.',
+      'Both colors have to be hex colors with three or six digits, such as `#4a1942`. Anything else throws an error.',
       'The order of the two colors does not matter.',
     ],
     related: ['createTheme', 'themes', 'ColorMixer', 'Swatches'],

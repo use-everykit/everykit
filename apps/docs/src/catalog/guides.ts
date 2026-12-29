@@ -32,8 +32,17 @@ const GUIDES: readonly GuidePage[] = [
     searchTitle: 'React Native themes and dark mode',
     path: '/guides/themes',
     icon: 'palette',
-    summary: 'Make light and dark colors from one brand color, and set corners and fonts.',
-    keywords: 'colors dark mode design tokens brand accent corners styling',
+    summary: '21 finished themes, a theme from one brand color, and how to change every color.',
+    keywords:
+      'colors dark mode black white design tokens brand accent corners styling custom palette',
+  },
+  {
+    title: 'Theme maker',
+    searchTitle: 'Theme generator for React Native',
+    path: '/guides/theme-maker',
+    icon: 'sliders',
+    summary: 'Mix the colors of a theme in light and dark, check the contrast and copy the code.',
+    keywords: 'color generator editor customize palette contrast tool playground',
   },
   {
     title: 'Fonts',

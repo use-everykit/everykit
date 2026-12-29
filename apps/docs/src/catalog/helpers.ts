@@ -8,13 +8,18 @@ const helpers: CatalogGroup = {
   entries: {
     createTheme: {
       summary:
-        'Builds a theme with light and dark colors from one brand color. Corners and fonts are optional.',
+        'Builds a theme with light and dark colors from one brand color, or with any color of your own.',
       keywords: 'custom theme brand color palette dark mode branding',
+    },
+    extendTheme: {
+      summary:
+        'Changes any color, the corners or the fonts of a finished theme, in light and in dark.',
+      keywords: 'customize override colors theme change palette tokens',
     },
     themes: {
       summary:
-        'Four ready themes named aubergine, harbour, moss and brick, each with light and dark colors.',
-      keywords: 'presets color scheme palette dark default theme',
+        '21 ready themes, from aubergine to black and white, each with light and dark colors.',
+      keywords: 'presets color scheme palette dark default theme black white oled',
     },
     contrast: {
       summary:

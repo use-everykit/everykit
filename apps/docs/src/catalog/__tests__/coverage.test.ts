@@ -2,6 +2,8 @@ import { existsSync } from 'node:fs';
 import path from 'node:path';
 import { type FC } from 'react';
 
+import { themes } from '@everykit/ui';
+
 import * as actions from '@/reference/actions';
 import * as base from '@/reference/base';
 import * as charts from '@/reference/charts';
@@ -116,6 +118,11 @@ describe.each(GROUPS)('$slug', ({ slug, entries }) => {
 it.each([...GUIDES, ...PLATFORMS])('has a page for $title', (page) => {
   const file = path.resolve(__dirname, `../../app${page.path}.tsx`);
   expect(existsSync(file)).toBe(true);
+});
+
+it('names the number of themes in the summary of their guide', () => {
+  const guide = GUIDES.find((page) => page.path === '/guides/themes');
+  expect(guide?.summary).toContain(`${Object.keys(themes).length} finished themes`);
 });
 
 // Search results cut longer texts off, and replace very short ones with text of their own choice.

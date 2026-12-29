@@ -5,28 +5,26 @@ import {
   Button,
   Card,
   EverykitProvider,
-  RadioGroup,
+  Swatches,
   Text,
   themes,
-  type Option,
+  type Swatch,
+  type ThemeName,
 } from '@everykit/ui';
 
-type Name = keyof typeof themes;
+const isThemeName = (name: string): name is ThemeName => name in themes;
 
-const NAMES: readonly Option<Name>[] = [
-  { value: 'aubergine', label: 'Aubergine' },
-  { value: 'harbour', label: 'Harbour' },
-  { value: 'moss', label: 'Moss' },
-  { value: 'brick', label: 'Brick' },
-];
+const OPTIONS: readonly Swatch<ThemeName>[] = Object.keys(themes)
+  .filter(isThemeName)
+  .map((name) => ({ value: name, label: name, color: themes[name].light.primary }));
 
 const ThemesExample: FC = () => {
-  const [name, setName] = useState<Name>('harbour');
+  const [name, setName] = useState<ThemeName>('harbour');
   const [isMember, setIsMember] = useState<boolean>(true);
 
   return (
     <View style={styles.example}>
-      <RadioGroup label="Theme" options={NAMES} value={name} onChange={setName} />
+      <Swatches label="Theme" options={OPTIONS} value={name} onChange={setName} />
       <EverykitProvider theme={themes[name]}>
         <Card>
           <Text variant="heading">Rowing club</Text>

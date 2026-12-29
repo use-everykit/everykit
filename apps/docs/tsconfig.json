@@ -10,6 +10,7 @@
       "@/home": ["./src/home"],
       "@/reference/*": ["./src/reference/*"],
       "@/theme": ["./src/theme"],
+      "@/themeMaker": ["./src/themeMaker"],
       "@everykit/ui": ["../../packages/ui/src"]
     }
   },

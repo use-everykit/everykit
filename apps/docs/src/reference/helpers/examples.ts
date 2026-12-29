@@ -12,6 +12,7 @@ import { CropAreaExample } from './CropAreaExample';
 import { DateFormatterExample } from './DateFormatterExample';
 import { DrawingsExample } from './DrawingsExample';
 import { EnglishLabelsExample } from './EnglishLabelsExample';
+import { ExtendThemeExample } from './ExtendThemeExample';
 import { GapForRingExample } from './GapForRingExample';
 import { GiveFocusExample } from './GiveFocusExample';
 import { InitialsExample } from './InitialsExample';
@@ -37,6 +38,7 @@ import { WholePhotoExample } from './WHOLE_PHOTOExample';
 
 const examples: Readonly<Record<string, FC>> = {
   createTheme: CreateThemeExample,
+  extendTheme: ExtendThemeExample,
   themes: ThemesExample,
   contrast: ContrastExample,
   numberFormatter: NumberFormatterExample,

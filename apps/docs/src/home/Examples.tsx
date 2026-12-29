@@ -4,7 +4,7 @@ import { StyleSheet, View } from 'react-native';
 import {
   drawings,
   EverykitProvider,
-  Segments,
+  Swatches,
   Text,
   themes,
   type Theme,
@@ -12,7 +12,7 @@ import {
 } from '@everykit/ui';
 
 import { Prose } from '@/components';
-import { siteTheme, useScheme } from '@/theme';
+import { siteTheme, THEME_CHOICES, useScheme } from '@/theme';
 
 import { Bakery } from './Bakery';
 import { Charts } from './Charts';
@@ -28,13 +28,6 @@ import { TwoLanguages } from './TwoLanguages';
 import { Watches } from './Watches';
 
 const ICON_COUNT: number = Object.keys(drawings).length;
-
-const THEMES: readonly { readonly value: ThemeName; readonly label: string }[] = [
-  { value: 'aubergine', label: 'Aubergine' },
-  { value: 'harbour', label: 'Harbour' },
-  { value: 'moss', label: 'Moss' },
-  { value: 'brick', label: 'Brick' },
-];
 
 /** Parts that work, in the theme that the visitor picks. */
 const Examples: FC = () => {
@@ -56,12 +49,15 @@ const Examples: FC = () => {
         </View>
         <div className="theme-bar">
           <View style={styles.themes}>
-            <Segments
+            <Swatches
               label="Theme of the examples"
-              options={THEMES}
+              options={THEME_CHOICES}
               value={name}
               onChange={setName}
             />
+            <Text variant="label" weight="semibold">
+              {name}
+            </Text>
           </View>
         </div>
         <View style={styles.subjects}>
@@ -136,7 +132,7 @@ const styles = StyleSheet.create({
   examples: { gap: 20 },
   intro: { gap: 12 },
   title: { fontSize: 40, lineHeight: 46, letterSpacing: -1 },
-  themes: { maxWidth: 480 },
+  themes: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: 12 },
   subjects: { gap: 72 },
 });
 

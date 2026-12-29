@@ -55,7 +55,7 @@ const InstallationScreen: FC = () => (
     <Section title="Props of the provider">
       <Bullets
         items={[
-          '`theme` comes from `createTheme` or is one of the four in `themes`. See [Themes](/guides/themes).',
+          '`theme` comes from `createTheme` or is one of the 21 in `themes`. See [Themes](/guides/themes).',
           '`scheme` is `system`, `light` or `dark`. It follows the device when left out.',
           '`locale` is a language tag such as `en-GB`. Dates, numbers and money are written its way. The default is `en`.',
           '`labels` replaces the words that components say on their own, such as "Close". See [Languages](/guides/languages).',
