@@ -1,0 +1,20 @@
+{
+  "extends": "@everykit/typescript-config/base.json",
+  "compilerOptions": {
+    "customConditions": [],
+    "lib": [
+      "DOM",
+      "ES2024"
+    ],
+    "module": "nodenext",
+    "moduleResolution": "nodenext",
+    "noEmit": true,
+    "target": "es2024",
+    "types": [
+      "node"
+    ]
+  },
+  "include": [
+    "src"
+  ]
+}

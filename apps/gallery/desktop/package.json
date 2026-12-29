@@ -1,0 +1,32 @@
+{
+  "name": "gallery-desktop",
+  "version": "0.1.2",
+  "private": true,
+  "description": "Every Everykit component, on Windows, Linux and the Mac with Electron.",
+  "author": "Mohammad Almoghrabi",
+  "homepage": "https://use-everykit.github.io/everykit/",
+  "license": "MIT",
+  "desktopName": "everykit.desktop",
+  "main": "build/app/main.js",
+  "scripts": {
+    "pages": "cd .. && expo export --platform web --output-dir desktop/build/pages",
+    "build": "node -e \"fs.rmSync('build/app', { recursive: true, force: true })\" && tsc --project tsconfig.build.json",
+    "start": "npm run build && electron .",
+    "dev": "npm run build && electron . --pages=http://localhost:8081",
+    "typecheck": "tsc",
+    "test": "npm run build && node --test",
+    "mac": "npm run build && electron-builder --mac",
+    "linux": "npm run build && electron-builder --linux",
+    "windows": "npm run build && electron-builder --windows"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "electron": "45.8.2",
+    "electron-builder": "26.18.0",
+    "playwright-core": "1.66.1",
+    "typescript": "~6.0.3"
+  },
+  "engines": {
+    "node": ">=22.18"
+  }
+}

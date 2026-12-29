@@ -2,8 +2,8 @@ const { getDefaultConfig } = require('expo/metro-config');
 
 const config = getDefaultConfig(__dirname);
 
-// These have a React Native of their own, which must not mix with the one of this app.
-const separate = /[/\\]apps[/\\]gallery[/\\](?:mac|apple-tv)[/\\]/;
+// Apps with packages of their own, which must not mix with the ones of this app.
+const separate = /[/\\]apps[/\\]gallery[/\\](?:mac|apple-tv|desktop)[/\\]/;
 
 config.resolver.blockList = [config.resolver.blockList ?? []].flat().concat(separate);
 

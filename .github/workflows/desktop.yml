@@ -1,0 +1,54 @@
+name: Desktop
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/desktop.yml
+      - apps/gallery/**
+      - packages/ui/**
+      - package-lock.json
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, ubuntu-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run build --workspace @everykit/ui
+      - run: npm ci --prefix apps/gallery/desktop
+      - run: npm run desktop:pages --workspace gallery
+      - run: npm run desktop:test --workspace gallery
+        if: runner.os != 'Linux'
+      - run: xvfb-run --auto-servernum npm run desktop:test --workspace gallery
+        if: runner.os == 'Linux'
+        env:
+          EVERYKIT_NO_SANDBOX: 1
+      - name: Install the Windows app and start it
+        if: runner.os == 'Windows'
+        shell: pwsh
+        working-directory: apps/gallery/desktop
+        run: |
+          npm run windows -- --x64
+          Start-Process (Get-Item dist/everykit-*-x64.exe) -ArgumentList '/S' -Wait
+          $exe = Get-ChildItem "$env:LOCALAPPDATA/Programs" -Recurse -Filter Everykit.exe | Select-Object -First 1
+          Start-Process $exe.FullName
+          Start-Sleep -Seconds 10
+          $titles = (Get-Process Everykit).MainWindowTitle | Where-Object { $_ }
+          if ($titles -ne 'Everykit') { throw "The window did not open: $titles" }
