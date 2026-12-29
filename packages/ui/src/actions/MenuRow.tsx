@@ -49,6 +49,7 @@ const MenuRow: FC<MenuRowProps> = ({
   useFirstFocus(node, selected);
   const isTinted = isHeading || selected;
   const color = disabled ? 'muted' : danger ? 'bad' : isTinted ? 'onTint' : 'ink';
+  const fill = !isTinted ? 'surface' : danger ? 'badTint' : 'tint';
   const mark = icon !== undefined && <Icon name={icon} size={19} color={color} />;
 
   useEffect(() => {
@@ -71,7 +72,7 @@ const MenuRow: FC<MenuRowProps> = ({
       style={({ pressed }) => [
         styles.row,
         place,
-        { backgroundColor: isTinted ? colors.tint : colors.surface },
+        { backgroundColor: colors[fill] },
         pressed && !disabled && styles.pressed,
       ]}
     >

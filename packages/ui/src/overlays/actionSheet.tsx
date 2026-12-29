@@ -71,7 +71,7 @@ const ActionRow: FC<ActionRowProps> = ({ label, icon, danger = false, onPress })
       style={({ pressed }) => [
         styles.row,
         place,
-        { backgroundColor: colors.tint },
+        { backgroundColor: danger ? colors.badTint : colors.tint },
         pressed && styles.pressed,
       ]}
     >

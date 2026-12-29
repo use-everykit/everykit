@@ -34,7 +34,7 @@ const CodePanel: FC<CodePanelProps> = ({ code, caption }) => {
   const rowHeight = isMatrix ? unit : BAR_HEIGHT;
 
   const paper = scheme === 'dark' ? 'ink' : 'surface';
-  const ink = scheme === 'dark' ? 'onPrimary' : 'ink';
+  const ink = scheme === 'dark' ? 'canvas' : 'ink';
 
   return (
     <View

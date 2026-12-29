@@ -1,6 +1,7 @@
 import { useContext, type FC, type ReactNode } from 'react';
 import { Platform, StyleSheet, View } from 'react-native';
 
+import { DirectionRoot } from '../base';
 import { OnBlack } from '../theme';
 import { CoveredContext } from './covered';
 import { isWatch } from './isWatch';
@@ -25,6 +26,9 @@ const WatchBackdrop: FC<WatchBackdropProps> = ({ shape, onBack, children }) => {
           <SwipeBack width={shape.width} height={shape.height} onBack={onBack}>
             {children}
           </SwipeBack>
+        ) : Platform.OS === 'web' ? (
+          // Rings and hover colors come from here, not from the light page around it.
+          <DirectionRoot>{children}</DirectionRoot>
         ) : (
           children
         )}
