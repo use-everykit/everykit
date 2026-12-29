@@ -1,6 +1,6 @@
 import { useMemo, type FC, type ReactNode } from 'react';
 
-import { localizeTexts, ModalOutlet, ModalProvider, PageDirection, PointerStyles } from './base';
+import { localizeTexts, ModalOutlet, ModalProvider, PageDirection, WebStyles } from './base';
 import { ActionSheetProvider, ConfirmProvider, ToastProvider } from './overlays';
 import {
   englishLabels,
@@ -51,7 +51,7 @@ const EverykitProvider: FC<EverykitProviderProps> = ({
 
   return (
     <ThemeProvider {...(theme && { theme })} {...(scheme && { scheme })}>
-      <PointerStyles />
+      <WebStyles />
       <LocaleContext value={localeTag}>
         <LabelsContext value={allLabels}>
           <PageDirection direction={direction}>

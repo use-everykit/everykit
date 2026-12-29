@@ -39,7 +39,6 @@ export { useArrows } from './useArrows';
 export { BUTTON_GAP, gapForRing, OVER_RING, RING_INSIDE, RING_ROOM } from './focusRing';
 export { dragArea } from './dragArea';
 export { focusMark, pressMark } from './pointerCss';
-export { PointerStyles } from './PointerStyles';
 export { Popup, type PopupProps } from './Popup';
 export { Pressable, type PressableProps } from './Pressable';
 export {
@@ -75,6 +74,7 @@ export { useRoomForWords } from './useRoomForWords';
 export { useRoom, type Room } from './useRoom';
 export { useStableHandler } from './useStableHandler';
 export { useWindowSize } from './windowSize';
+export { WebStyles } from './WebStyles';
 export { useSwipe, type SwipeDirection } from './useSwipe';
 export { useTrack, type Track, type TrackOptions } from './useTrack';
 export { useNumber } from './useNumber';
