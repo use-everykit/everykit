@@ -2,7 +2,7 @@
   "expo": {
     "name": "Everykit",
     "slug": "everykit-gallery",
-    "version": "0.1.2",
+    "version": "0.2.0",
     "scheme": "everykit",
     "userInterfaceStyle": "automatic",
     "icon": "./icons/app.png",

@@ -1,6 +1,6 @@
 {
   "name": "gallery",
-  "version": "0.1.2",
+  "version": "0.2.0",
   "private": true,
   "description": "Every Everykit component, on every platform it runs on.",
   "main": "expo-router/entry",
