@@ -28,7 +28,7 @@ It covers more than buttons and text fields. There are calendars, charts, chats,
 - 🖼️ **348 icons** as line, tint and solid, drawn for this library
 - 📱 **One code base** for Android, iOS, web, Windows, Linux, macOS, Android TV, Apple TV and Wear OS
 - 🌗 **Light and dark mode**, which follow the device or your own switch
-- 🎨 **A theme from one color**, moved until text on it is easy to read
+- 🎨 **21 themes**, or your own from one brand color, and you can change every color
 - 🌍 **Right to left** with Arabic included, along with its digits and month names
 - ♿ **Screen reader names, focus rings and large text** in every component
 - 🔒 **Strict TypeScript types** for every prop
@@ -122,13 +122,26 @@ Every component has both. Only the watch parts are always dark, as watches are. 
 
 ## 🎨 Themes
 
-Four themes are ready to use: `aubergine`, `harbour`, `moss` and `brick`. For your own, one brand color is enough:
+21 themes are ready to use, each in light and dark. They go from `aubergine`, `cobalt` and `jade` to `mono`, which is plain black and white:
 
 ```tsx
-const theme = createTheme({ brand: '#0b4a5c' });
+<EverykitProvider theme={themes.cobalt}>
 ```
 
-<img src=".github/images/themes.jpg" alt="React Native components in the brick theme, with a boarding pass, a keypad, charts and an audio player" width="100%">
+For your own, one brand color is enough. You can also change any color, for light and for dark. When you change the color of a button, the text on it changes too if it would be hard to read:
+
+```tsx
+const bakery = createTheme({ brand: '#0b4a5c' });
+
+const shop = extendTheme(themes.cobalt, {
+  light: { primary: '#0a58ff', canvas: '#fafcff' },
+  dark: { primary: '#7fb0ff' },
+});
+```
+
+🎛️ The [theme maker](https://use-everykit.github.io/everykit/guides/theme-maker) lets you mix the colors in the browser and writes this code for you.
+
+<img src=".github/images/themes.jpg" alt="The 21 themes of Everykit in light and dark, from aubergine to black and white" width="100%">
 
 ## 🖼️ Icons
 

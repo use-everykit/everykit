@@ -1,7 +1,7 @@
 import { useLayoutEffect, useState, type FC, type ReactNode, type RefObject } from 'react';
 import { Platform, Pressable, StyleSheet, View, type HostInstance } from 'react-native';
 
-import { useIsRtl, useLabels } from '../theme';
+import { useIsRtl, useLabels, useTheme } from '../theme';
 import { DirectionRoot } from './DirectionRoot';
 import { FirstFocus } from './firstFocus';
 import { Modal } from './Modal';
@@ -51,6 +51,7 @@ const Popup: FC<PopupProps> = ({
   children,
 }) => {
   const labels = useLabels();
+  const { colors } = useTheme();
   const insets = useInsets();
   const isMirrored = useIsRtl();
   const { width, height } = useWindowSize();
@@ -112,6 +113,7 @@ const Popup: FC<PopupProps> = ({
             style={[
               styles.around,
               {
+                borderColor: colors.scrim,
                 height: top + size.height + height,
                 borderTopWidth: top,
                 borderBottomWidth: height,
@@ -129,7 +131,7 @@ const Popup: FC<PopupProps> = ({
           accessible={!Platform.isTV}
           focusable={!Platform.isTV}
           onPress={onClose}
-          style={[styles.outside, spotlight !== undefined && styles.dimmed]}
+          style={[styles.outside, spotlight !== undefined && { backgroundColor: colors.scrim }]}
         />
       </DirectionRoot>
     </Modal>
@@ -148,11 +150,9 @@ const styles = StyleSheet.create({
     top: 0,
     start: 0,
     end: 0,
-    borderColor: 'rgba(0, 0, 0, 0.5)',
     pointerEvents: 'none',
   },
   outside: { ...StyleSheet.absoluteFill, cursor: 'auto' },
-  dimmed: { backgroundColor: 'rgba(0, 0, 0, 0.5)' },
 });
 
 export { Popup, type PopupProps };

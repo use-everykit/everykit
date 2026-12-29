@@ -48,9 +48,16 @@ const KEYS: Readonly<Record<string, Move>> = {
 };
 
 const Frame: FC<Size> = ({ width, height }) => {
+  const { colors } = useTheme();
+
   return (
     <>
-      <View style={[styles.shade, { width: width + 2 * SHADE, height: height + 2 * SHADE }]} />
+      <View
+        style={[
+          styles.shade,
+          { width: width + 2 * SHADE, height: height + 2 * SHADE, borderColor: colors.scrim },
+        ]}
+      />
       <View style={[styles.frame, { width, height }]}>
         {THIRDS.map((third) => (
           <View key={third} style={[styles.upright, { left: third }]} />
@@ -203,7 +210,6 @@ const styles = StyleSheet.create({
   shade: {
     position: 'absolute',
     borderWidth: SHADE,
-    borderColor: 'rgba(0, 0, 0, 0.55)',
     pointerEvents: 'none',
   },
   frame: { borderWidth: 3, borderColor: 'rgb(255, 255, 255)', pointerEvents: 'none' },

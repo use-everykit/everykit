@@ -1,9 +1,9 @@
 import { memo, type FC, type ReactElement } from 'react';
 import { StyleSheet, View } from 'react-native';
+import Svg, { Path } from 'react-native-svg';
 
 import { Choice, radioKeys, tabStop, useStableHandler } from '../base';
-import { Icon } from '../icons';
-import { contrast, useTheme } from '../theme';
+import { BLACK, contrast, isHex, useTheme, WHITE } from '../theme';
 
 interface Swatch<Value extends string> {
   readonly value: Value;
@@ -28,10 +28,18 @@ interface ColorProps extends Omit<Swatch<string>, 'value'> {
 }
 
 const MIN_CONTRAST: number = 1.4;
+const CHECK: string = 'm4.5 12.5 5 5L19.5 7';
+
+/** A page whose color cannot be measured, such as a CSS variable, may be white or black. */
+const isLost = (color: string, canvas: string): boolean =>
+  isHex(color) &&
+  (isHex(canvas) ? [canvas] : [WHITE, BLACK]).some((page) => contrast(color, page) < MIN_CONTRAST);
+
+const checkOn = (color: string): string =>
+  isHex(color) && contrast(color, WHITE) < contrast(color, BLACK) ? BLACK : WHITE;
 
 const Color: FC<ColorProps> = ({ label, color, index, checked, isTabStop, onPick }) => {
   const { colors } = useTheme();
-  const onCanvas = contrast(color, colors.canvas);
 
   return (
     <Choice
@@ -43,11 +51,13 @@ const Color: FC<ColorProps> = ({ label, color, index, checked, isTabStop, onPick
       style={[
         styles.swatch,
         { backgroundColor: color },
-        onCanvas < MIN_CONTRAST && { borderWidth: 1.5, borderColor: colors.line },
+        isLost(color, colors.canvas) && { borderWidth: 1.5, borderColor: colors.line },
       ]}
     >
       {checked && (
-        <Icon name="check" color={onCanvas > contrast(color, colors.ink) ? 'canvas' : 'ink'} />
+        <Svg width={24} height={24} viewBox="0 0 24 24" fill="none" role="none" aria-hidden>
+          <Path d={CHECK} stroke={checkOn(color)} strokeWidth={2} strokeLinecap="round" />
+        </Svg>
       )}
     </Choice>
   );

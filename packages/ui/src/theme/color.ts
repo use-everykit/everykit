@@ -7,7 +7,7 @@ interface Oklch {
 
 type Rgb = readonly [red: number, green: number, blue: number];
 
-const HEX_COLOR: RegExp = /^#[\da-f]{6}$/i;
+const HEX_COLOR: RegExp = /^#(?:[\da-f]{3}|[\da-f]{6})$/i;
 const LIGHTNESS_STEP: number = 0.01;
 
 const toLinear = (channel: number): number =>
@@ -16,9 +16,13 @@ const toLinear = (channel: number): number =>
 const toGamma = (channel: number): number =>
   channel <= 0.0031308 ? channel * 12.92 : 1.055 * channel ** (1 / 2.4) - 0.055;
 
+/** Themes may also hold names, `rgb()` or CSS variables, which nothing can be worked out from. */
+const isHex = (color: string): boolean => HEX_COLOR.test(color);
+
 const parseHex = (hex: string): Rgb => {
-  if (!HEX_COLOR.test(hex)) throw new Error(`"${hex}" is not a color like #4a1942.`);
-  const value = parseInt(hex.slice(1), 16);
+  if (!isHex(hex)) throw new Error(`"${hex}" is not a color like #4a1942.`);
+  const digits = hex.length === 4 ? hex.replace(/[\da-f]/gi, '$&$&') : hex;
+  const value = parseInt(digits.slice(1), 16);
   return [(value >> 16) / 255, ((value >> 8) & 255) / 255, (value & 255) / 255];
 };
 
@@ -111,4 +115,4 @@ const withContrast = (
   return hex;
 };
 
-export { contrast, fromOklch, mix, toOklch, withContrast, type Oklch };
+export { contrast, fromOklch, isHex, mix, toOklch, withContrast, type Oklch };

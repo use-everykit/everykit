@@ -784,6 +784,7 @@ export {
   contrast,
   createTheme,
   englishLabels,
+  extendTheme,
   isolate,
   themes,
   useLabels,
@@ -800,6 +801,7 @@ export {
   type Numerals,
   type Scheme,
   type Theme,
+  type ThemeChanges,
   type ThemeName,
   type ThemeOptions,
 } from './theme';

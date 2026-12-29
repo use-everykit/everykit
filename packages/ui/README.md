@@ -94,7 +94,33 @@ Charts over time, progress and sliders start at the right in Arabic. Media playe
 
 ## 🎨 Themes
 
-`createTheme` works out light and dark colors from `brand`, and moves them until text on them is easy to read. `accent`, `corners` and `fonts` are optional. There are four finished themes in `themes`: `aubergine`, `harbour`, `moss` and `brick`.
+`createTheme` works out light and dark colors from `brand`, and moves them until text on them is easy to read. `accent`, `corners` and `fonts` are optional.
+
+There are 21 finished themes in `themes`: `aubergine`, `harbour`, `moss`, `brick`, `mono`, `graphite`, `slate`, `midnight`, `cobalt`, `sky`, `lagoon`, `jade`, `olive`, `honey`, `sand`, `cocoa`, `tangerine`, `cherry`, `rose`, `orchid` and `iris`. `mono` is black and white. In dark mode, `mono` and `midnight` have a black page.
+
+Every color can be changed, for light and for dark. `extendTheme` does so for a finished theme, and `createTheme` takes the same options:
+
+```tsx
+const shop = extendTheme(themes.cobalt, {
+  light: { primary: '#0a58ff', canvas: '#fafcff' },
+  dark: { primary: '#7fb0ff' },
+  corners: { outer: 10 },
+});
+```
+
+| Color                                         | Used for                                                  |
+| --------------------------------------------- | --------------------------------------------------------- |
+| `canvas`, `surface`                           | Behind everything, and behind fields, rows and cards      |
+| `ink`, `muted`, `line`                        | Text, text that matters less, and borders                 |
+| `primary`, `onPrimary`                        | The main button and the chosen tab or chip, and the text on it    |
+| `accent`, `onAccent`                          | The second color, and the text on it                      |
+| `tint`, `onTint`                              | Quiet buttons and the chosen row of a list, and the text on them             |
+| `good`, `warn`, `bad`, `note`                 | How something went                                        |
+| `goodTint`, `warnTint`, `badTint`, `noteTint` | Behind those four                                         |
+| `onBad`                                       | Text on a button that deletes                             |
+| `scrim`, `hover`                              | Dims the page behind a dialog, and shows which button is under the mouse |
+
+When a new `primary`, `accent`, `tint` or `bad` makes the text on it hard to read, that text changes too, unless you pass a color for it. The [theme maker](https://use-everykit.github.io/everykit/guides/theme-maker) shows your changes as you make them and writes the code.
 
 Load custom fonts with `expo-font`, then pass the family names:
 

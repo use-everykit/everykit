@@ -2,6 +2,7 @@ import { fireEvent, render, screen } from '@testing-library/react-native';
 import { type ReactElement } from 'react';
 
 import { type Option } from '../../base';
+import { extendTheme, ThemeProvider, themes } from '../../theme';
 import { Consent } from '../Consent';
 import { GuestPicker } from '../GuestPicker';
 import { PermissionGrid } from '../PermissionGrid';
@@ -9,6 +10,7 @@ import { RangeSlider, type NumberRange } from '../RangeSlider';
 import { Ranking } from '../Ranking';
 import { SizePicker } from '../SizePicker';
 import { Slider } from '../Slider';
+import { Swatches } from '../Swatches';
 import { VariantGrid } from '../VariantGrid';
 
 const act = async (label: string, actionName: string): Promise<void> => {
@@ -165,5 +167,28 @@ describe('PermissionGrid', () => {
     expect(onChange).not.toHaveBeenCalled();
     await fireEvent.press(screen.getByRole('checkbox', { name: 'Baker, Change prices' }));
     expect(onChange).toHaveBeenCalledWith({ prices: ['owner', 'baker'] });
+  });
+});
+
+describe('Swatches', () => {
+  it('works in a theme with colors that are not hex', async () => {
+    const theme = extendTheme(themes.moss, { light: { canvas: 'var(--canvas)', ink: 'black' } });
+    await render(
+      <ThemeProvider theme={theme} scheme="light">
+        <Swatches
+          label="Color"
+          options={[
+            { value: 'red', label: 'Red', color: '#b3261e' },
+            { value: 'chalk', label: 'Chalk', color: '#f6f3ec' },
+          ]}
+          value="red"
+          onChange={jest.fn<void, [string]>()}
+        />
+      </ThemeProvider>,
+    );
+
+    expect(screen.getByRole('radio', { name: 'Red' })).toBeChecked();
+    expect(screen.getByRole('radio', { name: 'Red' })).not.toHaveStyle({ borderWidth: 1.5 });
+    expect(screen.getByRole('radio', { name: 'Chalk' })).toHaveStyle({ borderWidth: 1.5 });
   });
 });

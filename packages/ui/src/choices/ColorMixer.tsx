@@ -38,8 +38,8 @@ interface Verdict {
 /** What WCAG asks for in normal text, and in large text. */
 const READABLE: number = 4.5;
 const READABLE_WHEN_LARGE: number = 3;
-/** The strongest color that a screen can show in every hue is a little below this. */
-const MAX_CHROMA: number = 0.25;
+/** The strongest color that hex can hold, a magenta, is a little below this. */
+const MAX_CHROMA: number = 0.33;
 const PERCENT: number = 100;
 const FULL_TURN: number = 360;
 const LIGHT: number = 0.6;

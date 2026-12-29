@@ -1,4 +1,6 @@
+import { changeColors } from './changeColors';
 import { createPalette, darkColors, lightColors, type Colors, type Palette } from './colors';
+import { defined } from './defined';
 
 /** Names of loaded font families, one for each weight. */
 interface Fonts {
@@ -31,6 +33,10 @@ interface ThemeOptions {
   readonly brand: string;
   /** Worked out from the brand color when left out. */
   readonly accent?: string;
+  /** Colors of your own for light mode. The rest is worked out from the brand color. */
+  readonly light?: Partial<Colors>;
+  /** The same for dark mode. */
+  readonly dark?: Partial<Colors>;
   readonly corners?: Partial<Corners>;
   readonly fonts?: Fonts;
 }
@@ -43,10 +49,14 @@ const fromPalette = (palette: Palette): Theme => ({
   corners: CORNERS,
 });
 
-const createTheme = ({ brand, accent, corners, fonts }: ThemeOptions): Theme => ({
-  ...fromPalette(createPalette(brand, accent)),
-  corners: { ...CORNERS, ...corners },
-  fonts,
-});
+const createTheme = ({ brand, accent, light, dark, corners = {}, fonts }: ThemeOptions): Theme => {
+  const theme = fromPalette(createPalette(brand, accent));
+  return {
+    light: changeColors(theme.light, light),
+    dark: changeColors(theme.dark, dark),
+    corners: { ...theme.corners, ...defined(corners) },
+    fonts,
+  };
+};
 
 export { createTheme, fromPalette, type Corners, type Fonts, type Theme, type ThemeOptions };

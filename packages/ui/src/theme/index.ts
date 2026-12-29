@@ -1,6 +1,6 @@
-export { contrast, fromOklch, toOklch, withContrast, type Oklch } from './color';
+export { contrast, fromOklch, isHex, toOklch, withContrast, type Oklch } from './color';
 export { isolate, verbatim } from './bidi';
-export { type ColorName, type Colors } from './colors';
+export { BLACK, WHITE, type ColorName, type Colors } from './colors';
 export {
   createTheme,
   type Corners,
@@ -8,6 +8,7 @@ export {
   type Theme,
   type ThemeOptions,
 } from './createTheme';
+export { extendTheme, type ThemeChanges } from './extendTheme';
 export {
   BothSchemesContext,
   OnBlack,

@@ -9,6 +9,8 @@ interface Palette {
   readonly text: string;
   readonly quiet: string;
   readonly edge: string;
+  /** The main color on dark. `spark` when left out. */
+  readonly glow?: string;
 }
 
 interface Colors {
@@ -34,12 +36,20 @@ interface Colors {
   readonly badTint: string;
   readonly note: string;
   readonly noteTint: string;
+  /** Dims the page behind dialogs, sheets and the menu of a long press. */
+  readonly scrim: string;
+  /** Drawn over a button that is under the mouse, so it has to be faint. */
+  readonly hover: string;
 }
 
-type ColorName = keyof Colors;
+/** The colors for text and icons. */
+type ColorName = Exclude<keyof Colors, 'scrim' | 'hover'>;
 
 const WHITE: string = '#ffffff';
 const BLACK: string = '#000000';
+const SCRIM: string = 'rgba(0, 0, 0, 0.5)';
+/** Shows on light and on dark, so it needs no color for each background. */
+const HOVER: string = 'rgba(128, 128, 128, 0.1)';
 
 const createPalette = (brand: string, accent?: string): Palette => {
   const { lightness, chroma, hue } = toOklch(brand);
@@ -80,19 +90,21 @@ const lightColors = ({ deep, tone, spark, soft, text, quiet, edge }: Palette): C
   badTint: '#ffdfda',
   note: '#1b4f9c',
   noteTint: '#dce8ff',
+  scrim: SCRIM,
+  hover: HOVER,
 });
 
-const darkColors = ({ tone, spark, soft, text, quiet, edge }: Palette): Colors => ({
+const darkColors = ({ tone, spark, soft, text, quiet, edge, glow }: Palette): Colors => ({
   canvas: mix(text, BLACK, 0.62),
   surface: mix(text, WHITE, 0.9),
   ink: soft,
   muted: mix(tone, quiet, 0.72),
   line: mix(edge, text, 0.8),
-  primary: spark,
+  primary: glow ?? spark,
   onPrimary: text,
   tint: mix(text, WHITE, 0.76),
   onTint: tone,
-  accent: tone,
+  accent: glow === undefined ? tone : spark,
   onAccent: text,
   good: '#9be3a6',
   goodTint: '#16381f',
@@ -103,6 +115,17 @@ const darkColors = ({ tone, spark, soft, text, quiet, edge }: Palette): Colors =
   badTint: '#521914',
   note: '#a9c8ff',
   noteTint: '#18315c',
+  scrim: SCRIM,
+  hover: HOVER,
 });
 
-export { createPalette, darkColors, lightColors, type ColorName, type Colors, type Palette };
+export {
+  BLACK,
+  createPalette,
+  darkColors,
+  lightColors,
+  WHITE,
+  type ColorName,
+  type Colors,
+  type Palette,
+};

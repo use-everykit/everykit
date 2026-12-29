@@ -1,5 +1,5 @@
 import { contrast, createTheme, themes, type Colors, type Theme } from '../../theme';
-import { pointerCss } from '../pointerCss';
+import { POINTER_CSS, pointerColors } from '../pointerCss';
 
 /** What parts that can be pressed are filled with. */
 const FILLS = ['canvas', 'surface', 'tint', 'primary', 'accent', 'bad', 'badTint', 'ink'] as const;
@@ -8,7 +8,7 @@ const all: readonly Theme[] = [...Object.values(themes), createTheme({ brand: '#
 
 const schemes: readonly Colors[] = all.flatMap(({ light, dark }) => [light, dark]);
 
-describe('pointerCss', () => {
+describe('POINTER_CSS', () => {
   it('draws a ring that shows on every fill of every theme', () => {
     const faint = schemes.flatMap((colors) =>
       FILLS.filter(
@@ -27,10 +27,15 @@ describe('pointerCss', () => {
     });
   });
 
-  it('shows the ring to keyboards and the other look to mice only', () => {
-    const css = pointerCss(themes.moss.light);
+  it('uses the same variables that a provider sets', () => {
+    const used = new Set(POINTER_CSS.match(/--everykit-\w+/g));
+    expect([...used].sort()).toEqual(Object.keys(pointerColors(themes.moss.light)).sort());
+  });
 
-    expect(css).toContain(`:focus-visible::after`);
-    expect(css.slice(0, css.indexOf('@media (hover: hover)'))).not.toContain('background');
+  it('shows the ring to keyboards and the other look to mice only', () => {
+    expect(POINTER_CSS).toContain(`:focus-visible::after`);
+    expect(POINTER_CSS.slice(0, POINTER_CSS.indexOf('@media (hover: hover)'))).not.toContain(
+      'background',
+    );
   });
 });

@@ -3,7 +3,7 @@ import { Platform } from 'react-native';
 
 import { DirectionContext, useTheme } from '../theme';
 import { pageCss } from './pageCss';
-import { pointerCss } from './pointerCss';
+import { POINTER_CSS } from './pointerCss';
 
 /** What a browser needs beside the components. A phone does without. */
 const WebStyles: FC = () => {
@@ -15,7 +15,7 @@ const WebStyles: FC = () => {
   return (
     <>
       {isWholePage && <style>{pageCss(theme)}</style>}
-      <style>{pointerCss(theme.colors)}</style>
+      <style>{POINTER_CSS}</style>
     </>
   );
 };

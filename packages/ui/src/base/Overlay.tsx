@@ -1,7 +1,7 @@
 import { type FC, type ReactNode } from 'react';
 import { KeyboardAvoidingView, Platform, Pressable, StyleSheet, View } from 'react-native';
 
-import { useLabels } from '../theme';
+import { useLabels, useTheme } from '../theme';
 import { DirectionRoot } from './DirectionRoot';
 import { FirstFocus } from './firstFocus';
 import { Modal } from './Modal';
@@ -26,6 +26,7 @@ interface OverlayProps {
 /** Covers the screen and dims what is below. */
 const Overlay: FC<OverlayProps> = ({ open, onClose, label, placement = 'center', children }) => {
   const labels = useLabels();
+  const { colors } = useTheme();
   const { top, bottom } = useInsets();
   const bar = Math.max(top, bottom);
   const openKeyboard = useDialogKeyboard(open);
@@ -67,7 +68,7 @@ const Overlay: FC<OverlayProps> = ({ open, onClose, label, placement = 'center',
             accessible={!Platform.isTV}
             focusable={!Platform.isTV}
             onPress={onClose}
-            style={[StyleSheet.absoluteFill, styles.scrim]}
+            style={[StyleSheet.absoluteFill, styles.beside, { backgroundColor: colors.scrim }]}
           />
           {/* Away from the buttons at the end of a sheet. */}
           <TopLayer edge={placement === 'bottom' ? 'top' : 'bottom'} />
@@ -79,7 +80,7 @@ const Overlay: FC<OverlayProps> = ({ open, onClose, label, placement = 'center',
 
 const styles = StyleSheet.create({
   fill: { flex: 1 },
-  scrim: { backgroundColor: 'rgba(0, 0, 0, 0.5)', cursor: 'auto' },
+  beside: { cursor: 'auto' },
   // Comes before the scrim, so that the focus of a keyboard starts here.
   content: { zIndex: 1, maxWidth: '100%', maxHeight: '100%', pointerEvents: 'box-none' },
   top: { justifyContent: 'flex-start', alignItems: 'center' },
