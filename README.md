@@ -48,7 +48,7 @@ It covers more than buttons and text fields. There are calendars, charts, chats,
 | 🍏 **Apple TV**     | React Native tvOS              | The remote, scrolling, and everything in a size for the sofa     |
 | ⌚ **Wear OS**      | Expo or React Native           | 36 watch parts for round and square screens, with the crown      |
 
-The library was tested on emulators, simulators, an Android phone, a Mac and Linux. It has not been on a real iPhone, TV or watch yet. If you try it on one, [tell us how it went](https://github.com/use-everykit/everykit/issues).
+The library was tested on emulators, simulators, an Android phone, a Mac, Windows and Linux. It has not been on a real iPhone, TV or watch yet. If you try it on one, [tell us how it went](https://github.com/use-everykit/everykit/issues).
 
 ## 🚀 Quick start
 
