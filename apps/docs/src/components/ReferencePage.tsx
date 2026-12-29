@@ -74,7 +74,8 @@ const ReferencePage: FC<ReferencePageProps> = ({ group, slug, api, examples, det
     { name: 'Components', path: '/components' },
     { name: group.title, path: `/${group.slug}` },
   ];
-  const devices = group.slug === 'watch' ? 'Wear OS' : 'Android, iOS, web, Mac and TV';
+  const devices =
+    group.slug === 'watch' ? 'Wear OS' : 'Android, iOS, web, Windows, Linux, Mac and TV';
 
   return (
     <Article title={name} summary={summary} above={above}>

@@ -15,12 +15,32 @@ const direction = useScrollDirection();
 
 const MacScreen: FC = () => (
   <Guide path="/platforms/mac">
-    <Section title="Start a new app">
+    <Section title="Native or Electron">
+      <Prose>There are two ways to a Mac app, and Everykit works with both.</Prose>
+      <Bullets
+        items={[
+          'Native, with React Native macOS. The app draws with the parts of the system and works with VoiceOver through its own native part. The gallery of Everykit takes 41 MB this way. It needs a project of its own on React Native 0.83.',
+          'Electron, with the web version of your app in a window. It stays in your Expo project and gives you Windows and Linux too. Each app contains a whole browser, and the same gallery takes about 250 MB.',
+        ]}
+      />
       <Prose>
-        Everykit runs in native Mac apps with [React Native
-        macOS](https://github.com/microsoft/react-native-macos). Expo has no Mac apps, so the
-        project starts with the React Native command line. You need a Mac with Xcode and
-        [CocoaPods](https://cocoapods.org).
+        Take Electron if your app already runs on the web, or if you want Windows and Linux as well.
+        Take the native way for an app that is made for the Mac first, or that needs native Mac
+        packages.
+      </Prose>
+    </Section>
+    <Section title="With Electron">
+      <Prose>
+        The steps are the same for all three systems and are on [the page for Windows and
+        Linux](/platforms/windows-and-linux). In the code `Platform.OS` is `web` there, and `macos`
+        in a native app. Everything below is about the native way.
+      </Prose>
+    </Section>
+    <Section title="Start a new native app">
+      <Prose>
+        A native app runs on [React Native macOS](https://github.com/microsoft/react-native-macos).
+        Expo has no Mac apps, so the project starts with the React Native command line. You need a
+        Mac with Xcode and [CocoaPods](https://cocoapods.org).
       </Prose>
       <Step number={1} title="Create the project">
         <Code title="Terminal">
@@ -56,7 +76,7 @@ pod install --project-directory=macos
         <Code title="Terminal">npx react-native run-macos</Code>
       </Step>
     </Section>
-    <Section title="Add a Mac app to a project you have">
+    <Section title="Add a native app to a project you have">
       <Bullets
         items={[
           'An app without Expo on React Native 0.83 can take the steps above from number 2 on.',

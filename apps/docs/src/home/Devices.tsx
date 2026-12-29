@@ -29,6 +29,12 @@ const PLATFORM_LINKS: readonly PlatformLink[] = [
   { name: 'Android', path: '/platforms/android', icon: 'phone-device', device: 'android' },
   { name: 'iPhone and iPad', path: '/platforms/ios', icon: 'tablet', device: 'iphone' },
   { name: 'Web', path: '/platforms/web', icon: 'globe', device: 'browser' },
+  {
+    name: 'Windows and Linux',
+    path: '/platforms/windows-and-linux',
+    icon: 'desktop',
+    device: 'laptop',
+  },
   { name: 'Mac', path: '/platforms/mac', icon: 'laptop', device: 'laptop' },
   { name: 'Android TV', path: '/platforms/android-tv', icon: 'tv', device: 'tv' },
   { name: 'Apple TV', path: '/platforms/apple-tv', icon: 'tv', device: 'tv' },
@@ -44,7 +50,7 @@ const Devices: FC = () => {
       <svg
         viewBox="0 0 680 540"
         role="img"
-        aria-label="The same music player on a TV, a Mac, a web page, an iPhone, an Android phone and a watch"
+        aria-label="The same music player on a TV, a laptop, a web page, an iPhone, an Android phone and a watch"
       >
         <circle cx={340} cy={250} r={248} fill="var(--accent)" opacity={0.55} />
         <path

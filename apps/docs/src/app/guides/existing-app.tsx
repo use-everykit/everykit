@@ -118,10 +118,11 @@ npx expo run:android
     </Section>
     <Section title="Add another platform">
       <Prose>
-        Your app can reach more devices later. [Web](/platforms/web) and [Android
-        TV](/platforms/android-tv) can run from the project you have. [Apple
-        TV](/platforms/apple-tv), [Wear OS](/platforms/wear-os) and the [Mac](/platforms/mac) need a
-        project beside it that shares its screens.
+        Your app can reach more devices later. [Web](/platforms/web), [Windows,
+        Linux](/platforms/windows-and-linux) and [Android TV](/platforms/android-tv) can run from
+        the project you have, and so can the Mac with Electron. [Apple TV](/platforms/apple-tv),
+        [Wear OS](/platforms/wear-os) and a [native Mac app](/platforms/mac) need a project beside
+        it that shares its screens.
       </Prose>
     </Section>
     <Section title="If something does not work">

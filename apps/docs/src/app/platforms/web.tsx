@@ -58,6 +58,12 @@ npx expo start --web
         plain files can serve it.
       </Prose>
     </Section>
+    <Section title="Make it a desktop app">
+      <Prose>
+        The exported site can also become an app for Windows, Linux and the Mac. [Windows and
+        Linux](/platforms/windows-and-linux) shows how.
+      </Prose>
+    </Section>
     <Section title="Prerendered pages">
       <Prose>
         With `output` set to `static`, Expo Router writes an HTML file for every route. Search
@@ -68,6 +74,7 @@ npx expo start --web
       <Bullets
         items={[
           'Pass `today` to calendars on prerendered pages, or they mark the day only after the page has started.',
+          'Scroll bars and other things the browser draws are light or dark like the theme. A `color-scheme` or `scrollbar-color` in your own CSS wins.',
           'Pages are written in light colors. People who prefer dark get theirs when React starts.',
         ]}
       />

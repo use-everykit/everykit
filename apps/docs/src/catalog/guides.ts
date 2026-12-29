@@ -15,7 +15,7 @@ const GUIDES: readonly GuidePage[] = [
     path: '/guides/new-project',
     icon: 'sparkle',
     summary:
-      'Create an app for Android, iPhone, the web, a TV, a watch or the Mac, from an empty folder.',
+      'Create an app for Android, iPhone, the web, a computer, a TV or a watch, from an empty folder.',
     keywords: 'create expo app start from scratch template init getting started tutorial',
   },
   {
@@ -121,12 +121,21 @@ const PLATFORMS: readonly GuidePage[] = [
     keywords: 'react native web browser ssr static rendering seo expo router',
   },
   {
+    title: 'Windows and Linux',
+    searchTitle: 'React Native on Windows and Linux',
+    path: '/platforms/windows-and-linux',
+    icon: 'desktop',
+    summary: 'Turn an Expo app into a desktop app for Windows, Linux and the Mac with Electron.',
+    keywords: 'electron desktop windows linux ubuntu installer exe appimage deb expo',
+  },
+  {
     title: 'Mac',
     searchTitle: 'React Native macOS components',
     path: '/platforms/mac',
     icon: 'laptop',
-    summary: 'Native Mac apps with React Native macOS, and the gaps that Everykit fills.',
-    keywords: 'macos desktop react native macos window',
+    summary:
+      'Native Mac apps with React Native macOS, or the web version of your app with Electron.',
+    keywords: 'macos desktop react native macos electron window dmg',
   },
   {
     title: 'Android TV',

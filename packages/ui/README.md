@@ -4,7 +4,7 @@
 
 A UI library for React Native and Expo, with 307 components, 348 icons and themes made from one brand color. The same code runs on every platform:
 
-🤖 Android &nbsp; 🍎 iPhone and iPad &nbsp; 🌐 Web &nbsp; 💻 Mac &nbsp; 📺 Android TV &nbsp; 🍏 Apple TV &nbsp; ⌚ Wear OS
+🤖 Android &nbsp; 🍎 iPhone and iPad &nbsp; 🌐 Web &nbsp; 🪟 Windows &nbsp; 🐧 Linux &nbsp; 💻 Mac &nbsp; 📺 Android TV &nbsp; 🍏 Apple TV &nbsp; ⌚ Wear OS
 
 📚 [Documentation](https://use-everykit.github.io/everykit/), with an example for every component
 
@@ -233,9 +233,17 @@ It needs the imports `android.content.pm.PackageManager`, `android.os.Build` and
 
 Since iOS 26 a swipe to the right goes back from anywhere on the page, not only from the edge. That would also happen to someone who drags a slider. The library has a small native part that stops it on sliders, charts, signatures and everything else that is dragged sideways. The next build of your app adds it, with CocoaPods and with Swift packages, and it starts by itself. Expo Go does not have it, so try sliders in a build of your own.
 
+## 🪟 Windows and Linux
+
+[Electron](https://www.electronjs.org) turns the web version of your app into a desktop app. An Expo project needs one more file and no changes to its screens. The [guide](https://use-everykit.github.io/everykit/platforms/windows-and-linux) has all the steps, up to the installers.
+
+`Platform.OS` is `web` there. The library tells the browser whether the page is light or dark, so the scroll bars, which Windows and Linux always show, match your theme. React Native Windows is not supported yet.
+
 ## 💻 Mac
 
-The components also run in native Mac apps, with [React Native macOS](https://github.com/microsoft/react-native-macos) 0.83 and React 19.2. There is no Expo for it, so add your fonts to the app itself.
+There are two ways. With Electron, the app for Windows and Linux also runs on a Mac, from the same project. The rest of this section is about native apps.
+
+The components run in native Mac apps with [React Native macOS](https://github.com/microsoft/react-native-macos) 0.83 and React 19.2. There is no Expo for it, so add your fonts to the app itself.
 
 React Native macOS has a few gaps, and Everykit fills those it runs into:
 

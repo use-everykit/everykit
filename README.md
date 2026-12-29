@@ -6,7 +6,7 @@
 
 <img src=".github/images/platforms.jpg" alt="Everykit, a React Native and Expo UI library, running on Apple TV, Android TV, the web, a Mac, a watch, an iPhone, an Android phone and an iPad" width="100%">
 
-**The React Native UI library for every screen: 307 components and 348 icons for Expo and React Native apps on Android, iOS, the web, Mac, TVs and watches.**
+**The React Native UI library for every screen: 307 components and 348 icons for Expo and React Native apps on Android, iOS, the web, Windows, Linux, Mac, TVs and watches.**
 
 **[📚 Documentation](https://use-everykit.github.io/everykit/)** &nbsp; [🚀 Quick start](#-quick-start) &nbsp; [📱 Platforms](#-platforms) &nbsp; [🧩 Components](#-components) &nbsp; [🎨 Themes](#-themes) &nbsp; [🌍 Languages](#-languages) &nbsp; [❓ Questions](#-questions)
 
@@ -26,7 +26,7 @@ It covers more than buttons and text fields. There are calendars, charts, chats,
 
 - 🧩 **307 components**, from a `Button` to a `Gantt` chart
 - 🖼️ **348 icons** as line, tint and solid, drawn for this library
-- 📱 **One code base** for Android, iOS, web, macOS, Android TV, Apple TV and Wear OS
+- 📱 **One code base** for Android, iOS, web, Windows, Linux, macOS, Android TV, Apple TV and Wear OS
 - 🌗 **Light and dark mode**, which follow the device or your own switch
 - 🎨 **A theme from one color**, moved until text on it is easy to read
 - 🌍 **Right to left** with Arabic included, along with its digits and month names
@@ -36,17 +36,19 @@ It covers more than buttons and text fields. There are calendars, charts, chats,
 
 ## 📱 Platforms
 
-| Platform            | Runs with                      | What the library takes care of                                    |
-| ------------------- | ------------------------------ | ----------------------------------------------------------------- |
-| 🤖 **Android**      | Expo or React Native           | Phones and tablets, large text, the back button                   |
-| 🍎 **iPhone, iPad** | Expo or React Native           | Swiping back does not start while someone drags a slider          |
-| 🌐 **Web**          | Expo or React Native Web       | Mouse, keyboard, focus rings and pages rendered ahead for search  |
-| 💻 **Mac**          | React Native macOS             | A real Mac app with the tab and escape keys and VoiceOver         |
-| 📺 **Android TV**   | Expo or React Native           | The remote, with a ring that shows where it is                    |
-| 🍏 **Apple TV**     | React Native tvOS              | The remote, scrolling, and everything in a size for the sofa      |
-| ⌚ **Wear OS**      | Expo or React Native           | 36 watch parts for round and square screens, with the crown       |
+| Platform            | Runs with                      | What the library takes care of                                   |
+| ------------------- | ------------------------------ | ---------------------------------------------------------------- |
+| 🤖 **Android**      | Expo or React Native           | Phones and tablets, large text, the back button                  |
+| 🍎 **iPhone, iPad** | Expo or React Native           | Swiping back does not start while someone drags a slider         |
+| 🌐 **Web**          | Expo or React Native Web       | Mouse, keyboard, focus rings and pages rendered ahead for search |
+| 🪟 **Windows**      | Electron                       | The web version in an app, with scroll bars in your colors       |
+| 🐧 **Linux**        | Electron                       | The same app as an AppImage or a `.deb` package                  |
+| 💻 **Mac**          | React Native macOS or Electron | A native app with VoiceOver, or the same app as on Windows       |
+| 📺 **Android TV**   | Expo or React Native           | The remote, with a ring that shows where it is                   |
+| 🍏 **Apple TV**     | React Native tvOS              | The remote, scrolling, and everything in a size for the sofa     |
+| ⌚ **Wear OS**      | Expo or React Native           | 36 watch parts for round and square screens, with the crown      |
 
-The library was tested on emulators, simulators, an Android phone and a Mac. It has not been on a real iPhone, TV or watch yet. If you try it on one, [tell us how it went](https://github.com/use-everykit/everykit/issues).
+The library was tested on emulators, simulators, an Android phone, a Mac and Linux. It has not been on a real iPhone, TV or watch yet. If you try it on one, [tell us how it went](https://github.com/use-everykit/everykit/issues).
 
 ## 🚀 Quick start
 
@@ -155,7 +157,7 @@ npm install
 npm run gallery
 ```
 
-Press `a` for Android, `i` for iOS or `w` for the web. The [gallery README](apps/gallery/README.md) describes the Mac and the Apple TV.
+Press `a` for Android, `i` for iOS or `w` for the web. The [gallery README](apps/gallery/README.md) describes Windows, Linux, the Mac and the Apple TV.
 
 📚 The [documentation](https://use-everykit.github.io/everykit/) is a website made with the library itself. It has an example for every component, and a guide for each platform. To run it on your computer:
 
@@ -176,6 +178,14 @@ Yes. Put `EverykitProvider` around the app and replace one screen at a time. It 
 ### 🌐 Can I use it for a website?
 
 Yes, with Expo for web or React Native Web. The documentation is a static website built that way.
+
+### 🪟 Can I build Windows and Linux apps?
+
+Yes, with [Electron](https://use-everykit.github.io/everykit/platforms/windows-and-linux). It puts the web version of your app in a window and makes an installer for each system. React Native Windows is not supported yet.
+
+### 💻 Native Mac app or Electron?
+
+Both work. Electron stays in your Expo project and covers Windows and Linux too. React Native macOS makes a smaller, native app, but needs a project of its own. [The Mac page](https://use-everykit.github.io/everykit/platforms/mac) compares them.
 
 ### 📌 Which versions does it need?
 

@@ -7,7 +7,7 @@ const FOLDERS = `
 bakery/
   shared/       screens and logic that every app uses
   apps/
-    mobile/     Expo: Android, iPhone, iPad and the web
+    mobile/     Expo: Android, iPhone, iPad, the web, Windows and Linux
     tv/         Expo with React Native tvOS: Android TV and Apple TV
     watch/      Expo: Wear OS
     mac/        React Native macOS
@@ -20,8 +20,8 @@ const NewProjectScreen: FC = () => (
         items={[
           'Every project needs [Node.js](https://nodejs.org) 22.13 or later.',
           'Android phones, TVs and watches need [Android Studio](https://developer.android.com/studio), which brings the Android SDK and the emulators.',
-          'iPhone, iPad, Apple TV and Mac apps can be built only on a Mac, with Xcode and [CocoaPods](https://cocoapods.org).',
-          'The web needs no more than a browser.',
+          'Apps for iPhone, iPad, Apple TV and the Mac can be built only on a Mac, with Xcode and [CocoaPods](https://cocoapods.org).',
+          'The web needs no more than a browser, and Windows and Linux apps no more than Node.js.',
         ]}
       />
     </Section>
@@ -89,17 +89,24 @@ npx expo start --web
         round screen. [The page for Wear OS](/platforms/wear-os) builds one from an empty folder.
       </Prose>
     </Section>
+    <Section title="Windows and Linux">
+      <Prose>
+        Electron turns the web version of the same project into a desktop app, with an installer for
+        each system. [The page for Windows and Linux](/platforms/windows-and-linux) has the steps.
+      </Prose>
+    </Section>
     <Section title="Mac">
       <Prose>
-        Expo has no Mac apps, so this project starts with the React Native command line and adds
-        React Native macOS. The steps are on [the page for the Mac](/platforms/mac).
+        Electron works on the Mac too, from the same project. For a native Mac app, Expo has no
+        support, so that project starts with the React Native command line and adds React Native
+        macOS. [The page for the Mac](/platforms/mac) helps you choose and has the steps.
       </Prose>
     </Section>
     <Section title="One codebase for all of them">
       <Prose>
-        Phones, TVs, watches and the Mac each need a React Native version or a manifest of their
-        own. Give each its own app folder, and keep the screens and the logic in one that all of
-        them import:
+        Phones, TVs, watches and native Mac apps each need a React Native version or a manifest of
+        their own. Give each its own app folder, and keep the screens and the logic in one that all
+        of them import:
       </Prose>
       <Code title="Folders">{FOLDERS}</Code>
       <Prose>

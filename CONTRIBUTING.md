@@ -13,6 +13,7 @@ This is a Turborepo with npm workspaces.
 | `packages/eslint-config`, `packages/typescript-config`  | Settings shared by the library and the gallery.                                                             |
 | `apps/docs`                                             | The documentation, with a page for every export of the library.                                             |
 | `apps/gallery`                                          | An app that shows every component.                                                                          |
+| `apps/gallery/desktop`                                  | The web version of the gallery as an app for Windows, Linux and the Mac, with Electron.                     |
 | `apps/gallery/mac`, `apps/gallery/apple-tv`             | The same pages on the Mac and the Apple TV. Each has a React Native of its own, so they are not workspaces. |
 
 The gallery sorts its files by kind: `app` for routes, then `components` and `theme`. A route file holds its own screen and is named after what it shows.

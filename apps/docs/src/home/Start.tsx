@@ -29,8 +29,8 @@ const Start: FC = () => {
   return (
     <Section large title="Write a screen once">
       <Prose size="large" color="muted">
-        This code runs as it is on phones, tablets, the web, a Mac and a TV. For watches there are
-        [components of their own](/watch).
+        This code runs as it is on phones, tablets, the web, computers and a TV. For watches there
+        are [components of their own](/watch).
       </Prose>
       <div className="start">
         <Code title="OrderScreen.tsx">{ORDER_SCREEN}</Code>

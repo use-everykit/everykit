@@ -10,7 +10,7 @@ import { Examples, Hero, Start } from '@/home';
 const COMPONENT_COUNT: number = CATALOG_PAGES.filter(({ name }) => /^[A-Z][a-z]/.test(name)).length;
 const ICON_COUNT: number = Object.keys(drawings).length;
 
-const DESCRIPTION = `${COMPONENT_COUNT} React Native components and ${ICON_COUNT} icons for Android, iOS, web, Mac, TV and watches, with themes, dark mode and right-to-left support.`;
+const DESCRIPTION = `${COMPONENT_COUNT} React Native components and ${ICON_COUNT} icons for Android, iOS, web, Windows, Linux, Mac, TV and watches, with themes, dark mode and right-to-left support.`;
 
 const HomeScreen: FC = () => (
   <View style={styles.page}>
