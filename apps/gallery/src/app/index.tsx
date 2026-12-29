@@ -1,12 +1,14 @@
 import { useRouter } from 'expo-router';
 import { type FC } from 'react';
+import { View } from 'react-native';
 
 import {
   Group,
   isWatch,
   ListItem,
-  RadioGroup,
   Segments,
+  Swatches,
+  Text,
   verbatim,
   type MonthNames,
   type Numerals,
@@ -25,12 +27,12 @@ import {
   useText,
   type Language,
 } from '@/i18n';
-import { useLook, type SchemeChoice, type ThemeChoice } from '@/theme';
+import { colorOf, THEME_NAMES, useLook, type SchemeChoice, type ThemeChoice } from '@/theme';
 import { WatchHome } from '@/watch';
 
 const SCHEMES: readonly SchemeChoice[] = ['system', 'light', 'dark'];
 
-const THEMES: readonly ThemeChoice[] = ['aubergine', 'harbour', 'moss', 'brick', 'custom'];
+const THEMES: readonly ThemeChoice[] = [...THEME_NAMES, 'custom'];
 
 const LANGUAGES: readonly Option<Language>[] = [
   { value: 'en', label: 'English' },
@@ -113,16 +115,24 @@ const PhoneHome: FC = () => {
         />
       </Section>
       <Section title={text.theme}>
-        <RadioGroup
+        <Swatches
           label={text.theme}
           options={THEMES.map((value) => ({
             value,
             label: text.themes[value],
-            ...(value === 'custom' && { detail: text.customDetail }),
+            color: colorOf(value),
           }))}
           value={themeChoice}
           onChange={setThemeChoice}
         />
+        <View>
+          <Text weight="semibold">{text.themes[themeChoice]}</Text>
+          {themeChoice === 'custom' && (
+            <Text variant="small" color="muted">
+              {text.customDetail}
+            </Text>
+          )}
+        </View>
       </Section>
     </Page>
   );
