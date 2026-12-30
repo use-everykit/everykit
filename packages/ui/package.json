@@ -1,6 +1,6 @@
 {
   "name": "@everykit/ui",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "React Native and Expo UI library with 307 components and 348 icons for Android, iOS, web, Windows, Linux, macOS, TVs and watches.",
   "author": "Mohammad Almoghrabi",
   "license": "MIT",
