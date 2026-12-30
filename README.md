@@ -20,7 +20,7 @@ Everykit (`@everykit/ui`) is an open source UI library for React Native and Expo
 
 It covers more than buttons and text fields. There are calendars, charts, chats, boarding passes, seat maps, audio players, invoices and whole pages for when something goes wrong.
 
-<img src=".github/images/tour.gif" alt="A tour of the Everykit components, icons, themes and platforms" width="100%">
+<img src=".github/images/tour.gif" alt="A tour of Everykit: the platforms it runs on, a screen in code, the components, themes and icons" width="100%">
 
 ## ✨ What you get
 
