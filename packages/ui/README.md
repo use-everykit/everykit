@@ -2,13 +2,13 @@
 
 ![Everykit, a React Native and Expo UI library, on phones, tablets, the web, a Mac, TVs and a watch](https://raw.githubusercontent.com/use-everykit/everykit/main/.github/images/platforms.jpg)
 
-A UI library for React Native and Expo, with 307 components, 348 icons and themes made from one brand color. The same code runs on every platform:
+Everykit is an open source UI library for React Native and Expo, with 307 components, 348 icons and 21 themes. You write a screen once in TypeScript, and the same code runs on phones, tablets, the web, computers and TVs. Watches have 36 components of their own.
 
 🤖 Android &nbsp; 🍎 iPhone and iPad &nbsp; 🌐 Web &nbsp; 🪟 Windows &nbsp; 🐧 Linux &nbsp; 💻 Mac &nbsp; 📺 Android TV &nbsp; 🍏 Apple TV &nbsp; ⌚ Wear OS
 
 📚 [Documentation](https://use-everykit.github.io/everykit/), with an example for every component
 
-![A tour of the components, icons and themes](https://raw.githubusercontent.com/use-everykit/everykit/main/.github/images/tour.gif)
+![A tour of Everykit: the platforms it runs on, a screen in code, the components, themes and icons](https://raw.githubusercontent.com/use-everykit/everykit/main/.github/images/tour.gif)
 
 ## 📦 Install
 
